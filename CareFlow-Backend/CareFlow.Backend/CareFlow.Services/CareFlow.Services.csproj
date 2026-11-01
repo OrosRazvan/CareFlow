@@ -17,7 +17,6 @@
     <Folder Include="Appointments\" />
     <Folder Include="MedicalRecords\" />
     <Folder Include="Dashboard\" />
-    <Folder Include="Specializations\" />
     <Folder Include="Patients\" />
   </ItemGroup>
 
