@@ -6,6 +6,7 @@ using CareFlow.Infrastructure.Authentication;
 using CareFlow.Infrastructure.Security;
 using CareFlow.Infrastructure.Seeding;
 using CareFlow.Services.Auth;
+using CareFlow.Services.Users;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -97,6 +98,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<IPasswordService, PasswordService>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IUserService, UserService>();
 
 var app = builder.Build();
 
