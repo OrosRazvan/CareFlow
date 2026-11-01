@@ -16,7 +16,6 @@
     <Folder Include="Appointments\" />
     <Folder Include="MedicalRecords\" />
     <Folder Include="Dashboard\" />
-    <Folder Include="Patients\" />
   </ItemGroup>
 
 </Project>
