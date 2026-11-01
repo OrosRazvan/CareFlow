@@ -12,6 +12,7 @@ using CareFlow.Services.Users;
 using CareFlow.Services.Patients;
 using CareFlow.Services.Specializations;
 using CareFlow.Services.MedicalRecords;
+using CareFlow.Services.Prescriptions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -136,6 +137,10 @@ builder.Services.AddScoped<
 builder.Services.AddScoped<
     IMedicalRecordService,
     MedicalRecordService>();
+
+builder.Services.AddScoped<
+    IPrescriptionService,
+    PrescriptionService>();
 
 var app = builder.Build();
 
