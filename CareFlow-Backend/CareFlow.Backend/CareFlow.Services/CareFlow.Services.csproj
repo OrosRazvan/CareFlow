@@ -12,8 +12,4 @@
     <ProjectReference Include="..\CareFlow.Infrastructure\CareFlow.Infrastructure.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Dashboard\" />
-  </ItemGroup>
-
 </Project>
