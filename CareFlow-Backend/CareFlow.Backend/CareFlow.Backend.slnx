@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CareFlow.Api/CareFlow.Api.csproj" />
+  <Project Path="CareFlow.Contracts/CareFlow.Contracts.csproj" />
+  <Project Path="CareFlow.Data/CareFlow.Data.csproj" />
+  <Project Path="CareFlow.Infrastructure/CareFlow.Infrastructure.csproj" />
+  <Project Path="CareFlow.Services/CareFlow.Services.csproj" />
+</Solution>

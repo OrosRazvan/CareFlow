@@ -1,0 +1,44 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+# .NET build files
+**/bin/
+**/obj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+
+# Visual Studio temporary files
+*.tmp
+*.cache
+*.log
+
+# User-specific settings
+*.DotSettings.user
+
+# Local configuration and secrets
+**/secrets.json
+**/appsettings.Local.json
+**/appsettings.Development.local.json
+
+# Node.js / React
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
