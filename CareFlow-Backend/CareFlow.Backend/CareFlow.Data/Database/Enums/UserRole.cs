@@ -1,9 +1,10 @@
 ﻿
-namespace CareFlow.Data.Database.Enums;
-
-public enum UserRole
+namespace CareFlow.Data.Database.Enums
 {
-    Admin = 1,
-    Doctor = 2,
-    Receptionist = 3
+    public enum UserRole
+    {
+        Admin = 1,
+        Doctor = 2,
+        Receptionist = 3
+    }
 }

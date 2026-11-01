@@ -389,6 +389,49 @@ namespace CareFlow.Data.Database.Migrations
                         });
                 });
 
+            modelBuilder.Entity("CareFlow.Data.Database.Entities.UserToken", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsUsed")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false);
+
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserTokens", (string)null);
+                });
+
             modelBuilder.Entity("CareFlow.Data.Database.Entities.Appointment", b =>
                 {
                     b.HasOne("CareFlow.Data.Database.Entities.Doctor", "Doctor")
@@ -464,6 +507,17 @@ namespace CareFlow.Data.Database.Migrations
                     b.Navigation("MedicalRecord");
                 });
 
+            modelBuilder.Entity("CareFlow.Data.Database.Entities.UserToken", b =>
+                {
+                    b.HasOne("CareFlow.Data.Database.Entities.User", "User")
+                        .WithMany("Tokens")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("CareFlow.Data.Database.Entities.Appointment", b =>
                 {
                     b.Navigation("MedicalRecord");
@@ -496,6 +550,8 @@ namespace CareFlow.Data.Database.Migrations
             modelBuilder.Entity("CareFlow.Data.Database.Entities.User", b =>
                 {
                     b.Navigation("Doctor");
+
+                    b.Navigation("Tokens");
                 });
 #pragma warning restore 612, 618
         }

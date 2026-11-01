@@ -14,6 +14,8 @@ public class CareFlowDbContext : DbContext
 
     public DbSet<User> Users => Set<User>();
 
+    public DbSet<UserToken> UserTokens => Set<UserToken>();
+
     public DbSet<Patient> Patients => Set<Patient>();
 
     public DbSet<Doctor> Doctors => Set<Doctor>();
