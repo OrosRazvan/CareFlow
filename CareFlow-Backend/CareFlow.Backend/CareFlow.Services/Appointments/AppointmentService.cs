@@ -4,17 +4,23 @@ using CareFlow.Contracts.Responses.Appointments;
 using CareFlow.Data.Database;
 using CareFlow.Data.Database.Entities;
 using CareFlow.Data.Database.Enums;
+using CareFlow.Services.Database;
 using Microsoft.EntityFrameworkCore;
+using MySqlConnector;
 
 namespace CareFlow.Services.Appointments;
 
 public class AppointmentService : IAppointmentService
 {
     private readonly CareFlowDbContext _context;
+    private readonly StoredProcedureExecutor _procedures;
 
-    public AppointmentService(CareFlowDbContext context)
+    public AppointmentService(
+        CareFlowDbContext context,
+        StoredProcedureExecutor procedures)
     {
         _context = context;
+        _procedures = procedures;
     }
 
     public async Task<PagedAppointmentsResponse> GetAllAsync(
@@ -76,7 +82,8 @@ public class AppointmentService : IAppointmentService
                 x.Doctor.LastName.Contains(search));
         }
 
-        var totalCount = await query.CountAsync(cancellationToken);
+        var totalCount = await query.CountAsync(
+            cancellationToken);
 
         var totalPages = (int)Math.Ceiling(
             totalCount / (double)request.PageSize);
@@ -154,25 +161,32 @@ public class AppointmentService : IAppointmentService
             null,
             cancellationToken);
 
-        var appointment = new Appointment
+        var appointmentId = Guid.NewGuid();
+
+        try
         {
-            Id = Guid.NewGuid(),
-            PatientId = request.PatientId,
-            DoctorId = request.DoctorId,
-            StartTime = request.StartTime,
-            EndTime = request.EndTime,
-            Status = AppointmentStatus.Scheduled,
-            Reason = request.Reason.Trim(),
-            Notes = NormalizeOptional(request.Notes),
-            CreatedAt = DateTime.UtcNow
-        };
-
-        _context.Appointments.Add(appointment);
-
-        await _context.SaveChangesAsync(cancellationToken);
+            await _procedures.ExecuteAsync(
+                "sp_CreateAppointment",
+                cancellationToken,
+                ("p_AppointmentId", appointmentId.ToString()),
+                ("p_PatientId", request.PatientId.ToString()),
+                ("p_DoctorId", request.DoctorId.ToString()),
+                ("p_StartTime", request.StartTime),
+                ("p_EndTime", request.EndTime),
+                ("p_Reason", request.Reason.Trim()),
+                ("p_Notes", NormalizeOptional(request.Notes)));
+        }
+        catch (MySqlException ex) when (
+            ex.Number == 1644 ||
+            ex.Number == 1062)
+        {
+            throw new InvalidOperationException(
+                ex.Message,
+                ex);
+        }
 
         return (await GetByIdAsync(
-            appointment.Id,
+            appointmentId,
             null,
             cancellationToken))!;
     }
@@ -249,6 +263,7 @@ public class AppointmentService : IAppointmentService
         }
 
         var query = _context.Appointments
+            .AsNoTracking()
             .Where(x => x.Id == id);
 
         if (currentDoctorId.HasValue)
@@ -291,10 +306,22 @@ public class AppointmentService : IAppointmentService
                 "A future appointment cannot be completed or marked as no-show.");
         }
 
-        appointment.Status = newStatus;
-        appointment.UpdatedAt = DateTime.UtcNow;
-
-        await _context.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await _procedures.ExecuteAsync(
+                "sp_UpdateAppointmentStatus",
+                cancellationToken,
+                ("p_AppointmentId", id.ToString()),
+                ("p_NewStatus", (int)newStatus));
+        }
+        catch (MySqlException ex) when (
+            ex.Number == 1644 ||
+            ex.Number == 1062)
+        {
+            throw new InvalidOperationException(
+                ex.Message,
+                ex);
+        }
 
         return await GetByIdAsync(
             id,
@@ -346,7 +373,9 @@ public class AppointmentService : IAppointmentService
     {
         return await _context.Doctors
             .AsNoTracking()
-            .Where(x => x.UserId == userId && x.IsActive)
+            .Where(x =>
+                x.UserId == userId &&
+                x.IsActive)
             .Select(x => (Guid?)x.Id)
             .FirstOrDefaultAsync(cancellationToken);
     }
@@ -358,7 +387,8 @@ public class AppointmentService : IAppointmentService
     {
         var patientExists = await _context.Patients
             .AnyAsync(
-                x => x.Id == patientId && x.IsActive,
+                x => x.Id == patientId &&
+                     x.IsActive,
                 cancellationToken);
 
         if (!patientExists)
@@ -433,7 +463,8 @@ public class AppointmentService : IAppointmentService
                 "End time must be later than start time.");
         }
 
-        if (requireFuture && startTime <= DateTime.UtcNow)
+        if (requireFuture &&
+            startTime <= DateTime.UtcNow)
         {
             throw new ArgumentException(
                 "Appointment start time must be in the future.");
@@ -496,12 +527,15 @@ public class AppointmentService : IAppointmentService
         {
             Id = x.Id,
             PatientId = x.PatientId,
-            PatientName = x.Patient.FirstName + " " +
-                          x.Patient.LastName,
+            PatientName =
+                x.Patient.FirstName + " " +
+                x.Patient.LastName,
             DoctorId = x.DoctorId,
-            DoctorName = x.Doctor.FirstName + " " +
-                         x.Doctor.LastName,
-            SpecializationName = x.Doctor.Specialization.Name,
+            DoctorName =
+                x.Doctor.FirstName + " " +
+                x.Doctor.LastName,
+            SpecializationName =
+                x.Doctor.Specialization.Name,
             StartTime = x.StartTime,
             EndTime = x.EndTime,
             Status = x.Status,

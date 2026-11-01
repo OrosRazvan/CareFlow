@@ -7,6 +7,8 @@ using CareFlow.Infrastructure.Security;
 using CareFlow.Infrastructure.Seeding;
 using CareFlow.Services.Appointments;
 using CareFlow.Services.Auth;
+using CareFlow.Services.DatabaseReports;
+using CareFlow.Services.Database;
 using CareFlow.Services.Dashboard;
 using CareFlow.Services.Doctors;
 using CareFlow.Services.Users;
@@ -144,6 +146,12 @@ builder.Services.AddScoped<
     PrescriptionService>();
 
 builder.Services.AddScoped<IDashboardService, DashboardService>();
+
+builder.Services.AddScoped<
+    IDatabaseReportsService,
+    DatabaseReportsService>();
+
+builder.Services.AddScoped<StoredProcedureExecutor>();
 
 var app = builder.Build();
 
