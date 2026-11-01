@@ -13,7 +13,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Doctors\" />
     <Folder Include="Appointments\" />
     <Folder Include="MedicalRecords\" />
     <Folder Include="Dashboard\" />
