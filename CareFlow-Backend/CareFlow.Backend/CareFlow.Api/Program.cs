@@ -5,6 +5,7 @@ using CareFlow.Data.Database;
 using CareFlow.Infrastructure.Authentication;
 using CareFlow.Infrastructure.Security;
 using CareFlow.Infrastructure.Seeding;
+using CareFlow.Services.Appointments;
 using CareFlow.Services.Auth;
 using CareFlow.Services.Doctors;
 using CareFlow.Services.Users;
@@ -127,6 +128,9 @@ builder.Services.AddScoped<
 
 builder.Services.AddScoped<IDoctorService, DoctorService>();
 builder.Services.AddScoped<IPatientService, PatientService>();
+builder.Services.AddScoped<
+    IAppointmentService,
+    AppointmentService>();
 
 var app = builder.Build();
 
