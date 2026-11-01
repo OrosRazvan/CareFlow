@@ -4,17 +4,23 @@ using CareFlow.Contracts.Responses.MedicalRecords;
 using CareFlow.Data.Database;
 using CareFlow.Data.Database.Entities;
 using CareFlow.Data.Database.Enums;
+using CareFlow.Services.Database;
 using Microsoft.EntityFrameworkCore;
+using MySqlConnector;
 
 namespace CareFlow.Services.MedicalRecords;
 
 public class MedicalRecordService : IMedicalRecordService
 {
     private readonly CareFlowDbContext _context;
+    private readonly StoredProcedureExecutor _procedures;
 
-    public MedicalRecordService(CareFlowDbContext context)
+    public MedicalRecordService(
+        CareFlowDbContext context,
+        StoredProcedureExecutor procedures)
     {
         _context = context;
+        _procedures = procedures;
     }
 
     public async Task<PagedMedicalRecordsResponse> GetAllAsync(
@@ -148,28 +154,35 @@ public class MedicalRecordService : IMedicalRecordService
                 cancellationToken);
         }
 
-        var record = new MedicalRecord
+        var recordId = Guid.NewGuid();
+
+        try
         {
-            Id = Guid.NewGuid(),
-            PatientId = request.PatientId,
-            DoctorId = currentDoctorId,
-            AppointmentId = request.AppointmentId,
-            ConsultationDate = request.ConsultationDate!.Value,
-            Symptoms = request.Symptoms.Trim(),
-            Diagnosis = request.Diagnosis.Trim(),
-            Treatment = NormalizeOptional(request.Treatment),
-            Notes = NormalizeOptional(request.Notes),
-            Recommendations = NormalizeOptional(
-                request.Recommendations),
-            CreatedAt = DateTime.UtcNow
-        };
-
-        _context.MedicalRecords.Add(record);
-
-        await _context.SaveChangesAsync(cancellationToken);
+            await _procedures.ExecuteAsync(
+                "sp_CreateMedicalRecord",
+                cancellationToken,
+                ("p_RecordId", recordId.ToString()),
+                ("p_PatientId", request.PatientId.ToString()),
+                ("p_DoctorId", currentDoctorId.ToString()),
+                ("p_AppointmentId", request.AppointmentId?.ToString()),
+                ("p_ConsultationDate", request.ConsultationDate!.Value),
+                ("p_Symptoms", request.Symptoms.Trim()),
+                ("p_Diagnosis", request.Diagnosis.Trim()),
+                ("p_Treatment", NormalizeOptional(request.Treatment)),
+                ("p_Notes", NormalizeOptional(request.Notes)),
+                ("p_Recommendations", NormalizeOptional(request.Recommendations)));
+        }
+        catch (MySqlException ex) when (
+            ex.Number == 1644 ||
+            ex.Number == 1062)
+        {
+            throw new InvalidOperationException(
+                ex.Message,
+                ex);
+        }
 
         return (await GetByIdAsync(
-            record.Id,
+            recordId,
             currentDoctorId,
             cancellationToken))!;
     }
@@ -267,7 +280,8 @@ public class MedicalRecordService : IMedicalRecordService
     {
         var patientExists = await _context.Patients
             .AnyAsync(
-                x => x.Id == patientId && x.IsActive,
+                x => x.Id == patientId &&
+                     x.IsActive,
                 cancellationToken);
 
         if (!patientExists)
@@ -394,11 +408,13 @@ public class MedicalRecordService : IMedicalRecordService
         {
             Id = x.Id,
             PatientId = x.PatientId,
-            PatientName = x.Patient.FirstName + " " +
-                          x.Patient.LastName,
+            PatientName =
+                x.Patient.FirstName + " " +
+                x.Patient.LastName,
             DoctorId = x.DoctorId,
-            DoctorName = x.Doctor.FirstName + " " +
-                         x.Doctor.LastName,
+            DoctorName =
+                x.Doctor.FirstName + " " +
+                x.Doctor.LastName,
             AppointmentId = x.AppointmentId,
             ConsultationDate = x.ConsultationDate,
             Symptoms = x.Symptoms,
