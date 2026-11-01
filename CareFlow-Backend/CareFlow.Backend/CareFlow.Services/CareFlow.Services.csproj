@@ -9,10 +9,10 @@
   <ItemGroup>
     <ProjectReference Include="..\CareFlow.Contracts\CareFlow.Contracts.csproj" />
     <ProjectReference Include="..\CareFlow.Data\CareFlow.Data.csproj" />
+    <ProjectReference Include="..\CareFlow.Infrastructure\CareFlow.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Auth\" />
     <Folder Include="Doctors\" />
     <Folder Include="Appointments\" />
     <Folder Include="MedicalRecords\" />

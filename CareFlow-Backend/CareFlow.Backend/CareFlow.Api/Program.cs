@@ -1,16 +1,21 @@
 
+using System.Security.Claims;
+using System.Text;
 using CareFlow.Data.Database;
+using CareFlow.Infrastructure.Authentication;
+using CareFlow.Infrastructure.Security;
+using CareFlow.Infrastructure.Seeding;
+using CareFlow.Services.Auth;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Controllers
 builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
-// OpenAPI
-builder.Services.AddOpenApi();
-
-// Database - MySQL
 var connectionString = builder.Configuration
     .GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException(
@@ -25,21 +30,101 @@ builder.Services.AddDbContext<CareFlowDbContext>(options =>
     );
 });
 
-var app = builder.Build();
+builder.Services.Configure<JwtSettings>(
+    builder.Configuration.GetSection(JwtSettings.SectionName)
+);
 
-// Development configuration
-if (app.Environment.IsDevelopment())
+var jwtSettings = builder.Configuration
+    .GetSection(JwtSettings.SectionName)
+    .Get<JwtSettings>()
+    ?? throw new InvalidOperationException(
+        "JWT settings were not found."
+    );
+
+if (string.IsNullOrWhiteSpace(jwtSettings.Issuer) ||
+    string.IsNullOrWhiteSpace(jwtSettings.Audience) ||
+    string.IsNullOrWhiteSpace(jwtSettings.SecretKey) ||
+    Encoding.UTF8.GetByteCount(jwtSettings.SecretKey) < 32)
 {
-    app.MapOpenApi();
+    throw new InvalidOperationException(
+        "JWT configuration is invalid. Configure Issuer, " +
+        "Audience and a SecretKey of at least 32 bytes."
+    );
 }
 
-// Middleware
+if (jwtSettings.AccessTokenExpirationMinutes <= 0 ||
+    jwtSettings.RefreshTokenExpirationDays <= 0)
+{
+    throw new InvalidOperationException(
+        "JWT expiration settings must be positive."
+    );
+}
+
+var signingKey = new SymmetricSecurityKey(
+    Encoding.UTF8.GetBytes(jwtSettings.SecretKey)
+);
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.MapInboundClaims = false;
+
+        options.TokenValidationParameters =
+            new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidIssuer = jwtSettings.Issuer,
+
+                ValidateAudience = true,
+                ValidAudience = jwtSettings.Audience,
+
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = signingKey,
+
+                ValidateLifetime = true,
+                RequireExpirationTime = true,
+
+                ClockSkew = TimeSpan.Zero,
+
+                NameClaimType = ClaimTypes.Name,
+                RoleClaimType = ClaimTypes.Role
+            };
+    });
+
+builder.Services.AddAuthorization();
+
+builder.Services.AddScoped<IPasswordService, PasswordService>();
+builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    await AdminSeeder.SeedAdminAsync(
+        app.Services,
+        app.Configuration
+    );
+
+    app.UseSwagger();
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint(
+            "/swagger/v1/swagger.json",
+            "CareFlow API v1"
+        );
+
+        options.RoutePrefix = "swagger";
+    });
+}
+
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Controllers
 app.MapControllers();
 
 app.Run();
