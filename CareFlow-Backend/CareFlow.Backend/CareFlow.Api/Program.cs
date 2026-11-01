@@ -8,6 +8,7 @@ using CareFlow.Infrastructure.Seeding;
 using CareFlow.Services.Auth;
 using CareFlow.Services.Doctors;
 using CareFlow.Services.Users;
+using CareFlow.Services.Patients;
 using CareFlow.Services.Specializations;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -125,6 +126,7 @@ builder.Services.AddScoped<
     SpecializationService>();
 
 builder.Services.AddScoped<IDoctorService, DoctorService>();
+builder.Services.AddScoped<IPatientService, PatientService>();
 
 var app = builder.Build();
 
