@@ -1,8 +1,10 @@
+
 import { useMemo } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Box, Stack, TextField, Typography } from '@mui/material';
+import { Box, TextField, Typography } from '@mui/material';
+import { ArrowForwardRounded } from '@mui/icons-material';
 import { Link as RouterLink } from 'react-router';
 
 import { CareFlowButton } from '../../../components/CareFlowButton/CareFlowButton';
@@ -44,7 +46,7 @@ export const RegisterForm = () => {
       noValidate
       onSubmit={handleSubmit((values) => mutate(values))}
     >
-      <Stack spacing={2.5}>
+      <Box sx={{ display: 'grid', gap: 1.8 }}>
         <Box
           sx={{
             display: 'grid',
@@ -52,21 +54,28 @@ export const RegisterForm = () => {
               xs: '1fr',
               sm: 'repeat(2, minmax(0, 1fr))',
             },
-            gap: 2,
+            gap: 1.5,
           }}
         >
           <Controller
             name="firstName"
             control={control}
             render={({ field, fieldState }) => (
-              <TextField
-                {...field}
-                label={t('register.firstName')}
-                autoComplete="given-name"
-                fullWidth
-                error={Boolean(fieldState.error)}
-                helperText={fieldState.error?.message}
-              />
+              <Box>
+                <Typography sx={fieldLabelSx}>
+                  {t('register.firstName')}
+                </Typography>
+
+                <TextField
+                  {...field}
+                  size="small"
+                  fullWidth
+                  autoComplete="given-name"
+                  error={Boolean(fieldState.error)}
+                  helperText={fieldState.error?.message}
+                  sx={fieldSx}
+                />
+              </Box>
             )}
           />
 
@@ -74,14 +83,21 @@ export const RegisterForm = () => {
             name="lastName"
             control={control}
             render={({ field, fieldState }) => (
-              <TextField
-                {...field}
-                label={t('register.lastName')}
-                autoComplete="family-name"
-                fullWidth
-                error={Boolean(fieldState.error)}
-                helperText={fieldState.error?.message}
-              />
+              <Box>
+                <Typography sx={fieldLabelSx}>
+                  {t('register.lastName')}
+                </Typography>
+
+                <TextField
+                  {...field}
+                  size="small"
+                  fullWidth
+                  autoComplete="family-name"
+                  error={Boolean(fieldState.error)}
+                  helperText={fieldState.error?.message}
+                  sx={fieldSx}
+                />
+              </Box>
             )}
           />
         </Box>
@@ -90,15 +106,22 @@ export const RegisterForm = () => {
           name="email"
           control={control}
           render={({ field, fieldState }) => (
-            <TextField
-              {...field}
-              label={t('register.email')}
-              type="email"
-              autoComplete="email"
-              fullWidth
-              error={Boolean(fieldState.error)}
-              helperText={fieldState.error?.message}
-            />
+            <Box>
+              <Typography sx={fieldLabelSx}>
+                {t('register.email')}
+              </Typography>
+
+              <TextField
+                {...field}
+                size="small"
+                type="email"
+                autoComplete="email"
+                fullWidth
+                error={Boolean(fieldState.error)}
+                helperText={fieldState.error?.message}
+                sx={fieldSx}
+              />
+            </Box>
           )}
         />
 
@@ -106,14 +129,19 @@ export const RegisterForm = () => {
           name="password"
           control={control}
           render={({ field, fieldState }) => (
-            <CareFlowPasswordField
-              {...field}
-              label={t('register.password')}
-              autoComplete="new-password"
-              fullWidth
-              error={Boolean(fieldState.error)}
-              helperText={fieldState.error?.message}
-            />
+            <Box>
+              <Typography sx={fieldLabelSx}>
+                {t('register.password')}
+              </Typography>
+
+              <CareFlowPasswordField
+                {...field}
+                fullWidth
+                autoComplete="new-password"
+                error={Boolean(fieldState.error)}
+                helperText={fieldState.error?.message}
+              />
+            </Box>
           )}
         />
 
@@ -121,21 +149,28 @@ export const RegisterForm = () => {
           name="confirmPassword"
           control={control}
           render={({ field, fieldState }) => (
-            <CareFlowPasswordField
-              {...field}
-              label={t('register.confirmPassword')}
-              autoComplete="new-password"
-              fullWidth
-              error={Boolean(fieldState.error)}
-              helperText={fieldState.error?.message}
-            />
+            <Box>
+              <Typography sx={fieldLabelSx}>
+                {t('register.confirmPassword')}
+              </Typography>
+
+              <CareFlowPasswordField
+                {...field}
+                fullWidth
+                autoComplete="new-password"
+                error={Boolean(fieldState.error)}
+                helperText={fieldState.error?.message}
+              />
+            </Box>
           )}
         />
 
         <CareFlowButton
           type="submit"
-          size="large"
+          fullWidth
           loading={isPending || isSubmitting}
+          endIcon={<ArrowForwardRounded />}
+          sx={{ mt: 0.5 }}
         >
           {t('register.submit')}
         </CareFlowButton>
@@ -143,15 +178,17 @@ export const RegisterForm = () => {
         <Box
           sx={{
             display: 'flex',
-            alignItems: 'center',
             justifyContent: 'center',
             flexWrap: 'wrap',
-            gap: 0.5,
+            gap: 0.7,
+            mt: 0.5,
           }}
         >
           <Typography
-            variant="body2"
-            color="text.secondary"
+            sx={{
+              fontSize: 12.5,
+              color: '#839195',
+            }}
           >
             {t('register.alreadyHaveAccount')}
           </Typography>
@@ -159,20 +196,45 @@ export const RegisterForm = () => {
           <Box
             component={RouterLink}
             to="/login"
-            sx={{
-              color: 'primary.main',
-              fontSize: 14,
-              fontWeight: 700,
-              textDecoration: 'none',
-              '&:hover': {
-                textDecoration: 'underline',
-              },
-            }}
+            sx={linkSx}
           >
             {t('register.signIn')}
           </Box>
         </Box>
-      </Stack>
+      </Box>
     </Box>
   );
+};
+
+const fieldLabelSx = {
+  fontSize: 12.5,
+  fontWeight: 600,
+  color: '#344B52',
+  mb: 0.7,
+};
+
+const fieldSx = {
+  '& .MuiOutlinedInput-root': {
+    minHeight: 44,
+    borderRadius: '10px',
+    '& fieldset': {
+      borderColor: '#E2E9E7',
+    },
+    '&:hover fieldset': {
+      borderColor: '#A7BAB7',
+    },
+    '&.Mui-focused fieldset': {
+      borderColor: '#187C80',
+    },
+  },
+};
+
+const linkSx = {
+  color: '#167C80',
+  fontSize: 12.5,
+  fontWeight: 650,
+  textDecoration: 'none',
+  '&:hover': {
+    textDecoration: 'underline',
+  },
 };

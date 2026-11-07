@@ -1,17 +1,19 @@
+
 import { useMemo, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import {
-  Alert,
   Box,
-  Stack,
+  InputAdornment,
   TextField,
   Typography,
 } from '@mui/material';
 import {
   ArrowBackRounded,
-  MarkEmailReadOutlined,
+  ArrowForwardRounded,
+  CheckCircleOutlineRounded,
+  MailOutlineRounded,
 } from '@mui/icons-material';
 import { Link as RouterLink } from 'react-router';
 
@@ -52,57 +54,74 @@ export const ForgotPasswordForm = () => {
 
   if (submitted) {
     return (
-      <Stack sx={{ gap: 3, alignItems: 'center' }}>
+      <Box sx={{ display: 'grid', gap: 2.5 }}>
         <Box
           sx={{
-            width: 72,
-            height: 72,
-            borderRadius: '50%',
-            bgcolor: 'success.light',
-            color: 'success.dark',
+            width: 52,
+            height: 52,
+            borderRadius: '14px',
+            bgcolor: '#E8F5F1',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <MarkEmailReadOutlined sx={{ fontSize: 38 }} />
+          <CheckCircleOutlineRounded
+            sx={{
+              fontSize: 29,
+              color: '#168477',
+            }}
+          />
         </Box>
 
-        <Typography
-          variant="h6"
-          sx={{ textAlign: 'center', fontWeight: 700 }}
-        >
-          {t('forgotPassword.successTitle')}
-        </Typography>
+        <Box>
+          <Typography
+            sx={{
+              fontSize: 20,
+              fontWeight: 700,
+              letterSpacing: '-0.035em',
+              color: '#172D35',
+            }}
+          >
+            {t('forgotPassword.successTitle')}
+          </Typography>
 
-        <Alert severity="success" sx={{ width: '100%' }}>
-          {t('forgotPassword.successMessage')}
-        </Alert>
+          <Typography
+            sx={{
+              mt: 1,
+              fontSize: 13.5,
+              lineHeight: 1.8,
+              color: '#71858A',
+            }}
+          >
+            {t('forgotPassword.successMessage')}
+          </Typography>
+        </Box>
 
         <Box
-        component={RouterLink}
-        to="/login"
-        sx={{
-            width: '100%',
+          component={RouterLink}
+          to="/login"
+          sx={{
             minHeight: 44,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             gap: 1,
-            bgcolor: 'primary.main',
-            color: 'primary.contrastText',
-            borderRadius: 2,
-            fontWeight: 600,
+            bgcolor: '#153E46',
+            color: '#FFFFFF',
+            borderRadius: '10px',
+            fontSize: 13.5,
+            fontWeight: 650,
             textDecoration: 'none',
             '&:hover': {
-            bgcolor: 'primary.dark',
+              bgcolor: '#245761',
             },
-        }}
+          }}
         >
-        <ArrowBackRounded fontSize="small" />
-        {t('forgotPassword.backToLogin')}
+          <ArrowBackRounded fontSize="small" />
+          {t('forgotPassword.backToLogin')}
         </Box>
-      </Stack>
+      </Box>
     );
   }
 
@@ -112,53 +131,103 @@ export const ForgotPasswordForm = () => {
       noValidate
       onSubmit={handleSubmit(onSubmit)}
     >
-      <Stack spacing={3}>
+      <Box sx={{ display: 'grid', gap: 2.2 }}>
         <Controller
           name="email"
           control={control}
           render={({ field, fieldState }) => (
-            <TextField
-              {...field}
-              label={t('forgotPassword.email')}
-              type="email"
-              autoComplete="email"
-              fullWidth
-              error={Boolean(fieldState.error)}
-              helperText={fieldState.error?.message}
-            />
+            <Box>
+              <Typography sx={fieldLabelSx}>
+                {t('forgotPassword.email')}
+              </Typography>
+
+              <TextField
+                {...field}
+                size="small"
+                placeholder="name@clinic.com"
+                type="email"
+                autoComplete="email"
+                fullWidth
+                error={Boolean(fieldState.error)}
+                helperText={fieldState.error?.message}
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <MailOutlineRounded
+                          sx={{
+                            fontSize: 18,
+                            color: '#91A0A3',
+                          }}
+                        />
+                      </InputAdornment>
+                    ),
+                  },
+                }}
+                sx={fieldSx}
+              />
+            </Box>
           )}
         />
 
         <CareFlowButton
           type="submit"
-          size="large"
+          fullWidth
           loading={isPending || isSubmitting}
+          endIcon={<ArrowForwardRounded />}
         >
           {t('forgotPassword.submit')}
         </CareFlowButton>
 
-        <Box sx={{ textAlign: 'center' }}>
+        <Box sx={{ textAlign: 'center', mt: 0.5 }}>
           <Box
             component={RouterLink}
             to="/login"
             sx={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 1,
-              color: 'primary.main',
-              fontSize: 14,
-              fontWeight: 600,
-              textDecoration: 'none',
-              '&:hover': {
-                textDecoration: 'underline',
-              },
+              gap: 0.8,
+              ...linkSx,
             }}
           >
-            <ArrowBackRounded fontSize="small" />
+            <ArrowBackRounded sx={{ fontSize: 17 }} />
             {t('forgotPassword.backToLogin')}
           </Box>
         </Box>
-      </Stack>
+      </Box>
     </Box>
   );
+};
+
+const fieldLabelSx = {
+  fontSize: 12.5,
+  fontWeight: 600,
+  color: '#344B52',
+  mb: 0.7,
+};
+
+const fieldSx = {
+  '& .MuiOutlinedInput-root': {
+    minHeight: 44,
+    borderRadius: '10px',
+    '& fieldset': {
+      borderColor: '#E2E9E7',
+    },
+    '&:hover fieldset': {
+      borderColor: '#A7BAB7',
+    },
+    '&.Mui-focused fieldset': {
+      borderColor: '#187C80',
+    },
+  },
+};
+
+const linkSx = {
+  color: '#167C80',
+  fontSize: 12.5,
+  fontWeight: 650,
+  textDecoration: 'none',
+  '&:hover': {
+    textDecoration: 'underline',
+  },
 };

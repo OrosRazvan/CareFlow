@@ -1,3 +1,4 @@
+
 import { useMemo } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
@@ -5,12 +6,12 @@ import { useTranslation } from 'react-i18next';
 import {
   Alert,
   Box,
-  Stack,
   Typography,
 } from '@mui/material';
 import {
   ArrowBackRounded,
-  LockResetRounded,
+  ArrowForwardRounded,
+  InfoOutlined,
 } from '@mui/icons-material';
 import { Link as RouterLink } from 'react-router';
 
@@ -58,45 +59,39 @@ export const ChangePasswordForm = () => {
       noValidate
       onSubmit={handleSubmit(onSubmit)}
     >
-      <Stack spacing={3}>
+      <Box sx={{ display: 'grid', gap: 1.9 }}>
         {isSuccess && (
-          <Alert severity="success">
+          <Alert
+            severity="success"
+            sx={{
+              borderRadius: '10px',
+              fontSize: 12.5,
+              '& .MuiAlert-message': {
+                py: 0.2,
+              },
+            }}
+          >
             {t('changePassword.success')}
           </Alert>
         )}
-
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 1.5,
-            p: 2,
-            borderRadius: 2,
-            bgcolor: 'primary.light',
-          }}
-        >
-          <LockResetRounded color="primary" />
-
-          <Typography
-            variant="body2"
-            color="primary.dark"
-          >
-            {t('changePassword.securityNote')}
-          </Typography>
-        </Box>
 
         <Controller
           name="currentPassword"
           control={control}
           render={({ field, fieldState }) => (
-            <CareFlowPasswordField
-              {...field}
-              label={t('changePassword.currentPassword')}
-              autoComplete="current-password"
-              fullWidth
-              error={Boolean(fieldState.error)}
-              helperText={fieldState.error?.message}
-            />
+            <Box>
+              <Typography sx={fieldLabelSx}>
+                {t('changePassword.currentPassword')}
+              </Typography>
+
+              <CareFlowPasswordField
+                {...field}
+                fullWidth
+                autoComplete="current-password"
+                error={Boolean(fieldState.error)}
+                helperText={fieldState.error?.message}
+              />
+            </Box>
           )}
         />
 
@@ -104,14 +99,19 @@ export const ChangePasswordForm = () => {
           name="newPassword"
           control={control}
           render={({ field, fieldState }) => (
-            <CareFlowPasswordField
-              {...field}
-              label={t('changePassword.newPassword')}
-              autoComplete="new-password"
-              fullWidth
-              error={Boolean(fieldState.error)}
-              helperText={fieldState.error?.message}
-            />
+            <Box>
+              <Typography sx={fieldLabelSx}>
+                {t('changePassword.newPassword')}
+              </Typography>
+
+              <CareFlowPasswordField
+                {...field}
+                fullWidth
+                autoComplete="new-password"
+                error={Boolean(fieldState.error)}
+                helperText={fieldState.error?.message}
+              />
+            </Box>
           )}
         />
 
@@ -119,48 +119,88 @@ export const ChangePasswordForm = () => {
           name="confirmNewPassword"
           control={control}
           render={({ field, fieldState }) => (
-            <CareFlowPasswordField
-              {...field}
-              label={t('changePassword.confirmNewPassword')}
-              autoComplete="new-password"
-              fullWidth
-              error={Boolean(fieldState.error)}
-              helperText={fieldState.error?.message}
-            />
+            <Box>
+              <Typography sx={fieldLabelSx}>
+                {t('changePassword.confirmNewPassword')}
+              </Typography>
+
+              <CareFlowPasswordField
+                {...field}
+                fullWidth
+                autoComplete="new-password"
+                error={Boolean(fieldState.error)}
+                helperText={fieldState.error?.message}
+              />
+            </Box>
           )}
         />
 
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: 1,
+            py: 0.5,
+          }}
+        >
+          <InfoOutlined
+            sx={{
+              fontSize: 17,
+              color: '#8CA0A2',
+              mt: 0.1,
+              flexShrink: 0,
+            }}
+          />
+
+          <Typography
+            sx={{
+              fontSize: 12,
+              lineHeight: 1.6,
+              color: '#839396',
+            }}
+          >
+            {t('changePassword.securityNote')}
+          </Typography>
+        </Box>
+
         <CareFlowButton
           type="submit"
-          size="large"
+          fullWidth
           loading={isPending || isSubmitting}
-          startIcon={<LockResetRounded />}
+          endIcon={<ArrowForwardRounded />}
         >
           {t('changePassword.submit')}
         </CareFlowButton>
 
-        <Box sx={{ textAlign: 'center' }}>
+        <Box sx={{ textAlign: 'center', mt: 0.5 }}>
           <Box
             component={RouterLink}
             to="/"
             sx={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 1,
-              color: 'primary.main',
-              fontSize: 14,
-              fontWeight: 600,
+              gap: 0.8,
+              color: '#167C80',
+              fontSize: 12.5,
+              fontWeight: 650,
               textDecoration: 'none',
               '&:hover': {
                 textDecoration: 'underline',
               },
             }}
           >
-            <ArrowBackRounded fontSize="small" />
+            <ArrowBackRounded sx={{ fontSize: 17 }} />
             {t('changePassword.backToDashboard')}
           </Box>
         </Box>
-      </Stack>
+      </Box>
     </Box>
   );
+};
+
+const fieldLabelSx = {
+  fontSize: 12.5,
+  fontWeight: 600,
+  color: '#344B52',
+  mb: 0.7,
 };

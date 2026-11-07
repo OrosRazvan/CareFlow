@@ -1,6 +1,4 @@
-
 import { useTranslation } from 'react-i18next';
-
 import { CareFlowAuthLayout } from '../../components/CareFlowAuthLayout/CareFlowAuthLayout';
 import { LoginForm } from './components/LoginForm';
 
