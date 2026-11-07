@@ -1,0 +1,76 @@
+
+{
+  "title": "Panou de control",
+  "welcome": "Bine ai revenit, {{name}}",
+  "numberLocale": "ro-RO",
+  "roles": {
+    "Admin": "Administrator",
+    "Doctor": "Medic",
+    "Receptionist": "Recepționer"
+  },
+  "descriptions": {
+    "Admin": "Monitorizează activitatea și performanța clinicii.",
+    "Doctor": "Consultă programările și activitatea medicală.",
+    "Receptionist": "Gestionează programările și activitatea pacienților."
+  },
+  "navigation": {
+    "workspace": "Spațiu de lucru",
+    "dashboard": "Prezentare generală",
+    "patients": "Pacienți",
+    "appointments": "Programări",
+    "medicalRecords": "Fișe medicale",
+    "prescriptions": "Prescripții",
+    "doctors": "Medici",
+    "specializations": "Specializări",
+    "users": "Utilizatori",
+    "reports": "Rapoarte",
+    "comingSoon": "În curând"
+  },
+  "header": {
+    "openMenu": "Deschide meniul",
+    "changePassword": "Schimbă parola",
+    "logout": "Deconectare"
+  },
+  "sidebar": {
+    "footer": "Sistem de management al clinicii"
+  },
+  "quickAccess": {
+    "title": "Acces rapid",
+    "comingSoon": "Această secțiune va fi disponibilă în curând."
+  },
+  "overview": {
+    "error": "Nu s-au putut încărca datele din dashboard.",
+    "retry": "Reîncearcă",
+    "empty": "Nu există date disponibile."
+  },
+  "statistics": {
+    "totalUsers": "Total utilizatori",
+    "activeUsers": "Utilizatori activi",
+    "totalPatients": "Total pacienți",
+    "activePatients": "Pacienți activi",
+    "totalDoctors": "Total medici",
+    "activeDoctors": "Medici activi",
+    "totalSpecializations": "Specializări",
+    "totalAppointments": "Total programări",
+    "todayAppointments": "Programări astăzi",
+    "upcomingAppointments": "Programări viitoare",
+    "scheduledAppointments": "Programări planificate",
+    "confirmedAppointments": "Programări confirmate",
+    "completedAppointments": "Programări finalizate",
+    "cancelledAppointments": "Programări anulate",
+    "totalMedicalRecords": "Fișe medicale",
+    "totalPrescriptions": "Prescripții"
+  },
+  "charts": {
+    "appointments": "Programări lunare",
+    "statuses": "Statusul programărilor",
+    "specializations": "Medici pe specializări"
+  },
+  "appointmentStatuses": {
+    "Scheduled": "Planificată",
+    "Confirmed": "Confirmată",
+    "Completed": "Finalizată",
+    "Cancelled": "Anulată"
+  },
+  "workspace": "SPAȚIU DE LUCRU"
+}
