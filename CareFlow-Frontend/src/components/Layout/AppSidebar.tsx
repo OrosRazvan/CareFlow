@@ -1,4 +1,5 @@
 
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Box,
@@ -23,19 +24,19 @@ import {
 } from '@mui/icons-material';
 import { useLocation, useNavigate } from 'react-router';
 
-import { CareFlowLogo } from '../../../components/CareFlowLogo/CareFlowLogo';
+import { CareFlowLogo } from '../CareFlowLogo/CareFlowLogo';
+import type { UserRole } from '../../types/authTypes';
 import {
-  dashboardNavigation,
-  type DashboardRole,
-  type DashboardSection,
-} from '../types/dashboardTypes';
+  getAppNavigation,
+  type AppSection,
+} from './appNavigation';
 
-interface DashboardSidebarProps {
-  role: DashboardRole;
+interface AppSidebarProps {
+  role: UserRole;
   onNavigate?: () => void;
 }
 
-const navigationIcons: Record<DashboardSection, React.ReactNode> = {
+const navigationIcons: Record<AppSection, ReactNode> = {
   dashboard: <DashboardOutlined />,
   patients: <PeopleOutlineRounded />,
   appointments: <CalendarMonthOutlined />,
@@ -47,17 +48,15 @@ const navigationIcons: Record<DashboardSection, React.ReactNode> = {
   reports: <QueryStatsOutlined />,
 };
 
-export const DashboardSidebar = ({
+export const AppSidebar = ({
   role,
   onNavigate,
-}: DashboardSidebarProps) => {
+}: AppSidebarProps) => {
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const location = useLocation();
 
-  const navigation = dashboardNavigation.filter((item) =>
-    item.roles.includes(role),
-  );
+  const navigation = getAppNavigation(role);
 
   return (
     <Box
@@ -65,8 +64,9 @@ export const DashboardSidebar = ({
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
-        bgcolor: '#FFFFFF',
-        borderRight: '1px solid #E8EEEC',
+        bgcolor: 'background.paper',
+        borderRight: 1,
+        borderColor: 'divider',
         px: 2,
         py: 3,
       }}
@@ -79,7 +79,7 @@ export const DashboardSidebar = ({
         sx={{
           px: 1.5,
           mb: 1.5,
-          color: '#96A3A6',
+          color: 'text.secondary',
           fontSize: 10,
           fontWeight: 700,
           letterSpacing: '0.1em',
@@ -91,7 +91,10 @@ export const DashboardSidebar = ({
 
       <List disablePadding sx={{ display: 'grid', gap: 0.5 }}>
         {navigation.map((item) => {
-          const selected = location.pathname === item.path;
+          const selected =
+            location.pathname === item.path ||
+            (item.path !== '/' &&
+              location.pathname.startsWith(`${item.path}/`));
 
           return (
             <Tooltip
@@ -112,25 +115,29 @@ export const DashboardSidebar = ({
                     onNavigate?.();
                   }}
                   sx={{
-                    minHeight: 43,
-                    borderRadius: '10px',
+                    minHeight: 44,
+                    borderRadius: 2,
                     px: 1.5,
+                    transition:
+                      'background-color 160ms ease, color 160ms ease',
                     '&.Mui-selected': {
-                      bgcolor: '#EAF4F1',
-                      color: '#153E46',
+                      bgcolor: 'action.selected',
+                      color: 'primary.main',
                     },
                     '&.Mui-selected:hover': {
-                      bgcolor: '#E1EFEB',
+                      bgcolor: 'action.hover',
                     },
                     '&.Mui-disabled': {
-                      opacity: 0.48,
+                      opacity: 0.45,
                     },
                   }}
                 >
                   <ListItemIcon
                     sx={{
                       minWidth: 36,
-                      color: selected ? '#167C80' : '#849397',
+                      color: selected
+                        ? 'primary.main'
+                        : 'text.secondary',
                       '& .MuiSvgIcon-root': {
                         fontSize: 20,
                       },
@@ -145,7 +152,7 @@ export const DashboardSidebar = ({
                       primary: {
                         sx: {
                           fontSize: 13,
-                          fontWeight: selected ? 650 : 500,
+                          fontWeight: selected ? 700 : 500,
                         },
                       },
                     }}
@@ -165,7 +172,7 @@ export const DashboardSidebar = ({
         <Typography
           sx={{
             fontSize: 11,
-            color: '#9AA7A9',
+            color: 'text.secondary',
           }}
         >
           {t('sidebar.footer')}

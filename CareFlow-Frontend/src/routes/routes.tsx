@@ -6,11 +6,25 @@ import { registerRoutes } from '../pages/Register/registerRoutes';
 import { forgotPasswordRoutes } from '../pages/ForgotPassword/forgotPasswordRoutes';
 import { changePasswordRoutes } from '../pages/ChangePassword/changePasswordRoutes';
 import { dashboardRoutes } from '../pages/Dashboard/dashboardRoutes';
+import { patientsRoutes } from '../pages/Patients/patientsRoutes';
+
+import { PrivateRoute } from './PrivateRoute';
+import { AppLayout } from '../components/Layout/AppLayout';
 
 export const router = createBrowserRouter([
   ...loginRoutes,
   ...registerRoutes,
   ...forgotPasswordRoutes,
-  ...changePasswordRoutes,
-  ...dashboardRoutes,
+  {
+    element: (
+      <PrivateRoute>
+        <AppLayout />
+      </PrivateRoute>
+    ),
+    children: [
+      ...dashboardRoutes,
+      ...patientsRoutes,
+      ...changePasswordRoutes,
+    ],
+  },
 ] satisfies RouteObject[]);
