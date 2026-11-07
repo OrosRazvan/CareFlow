@@ -1,0 +1,64 @@
+{
+  "title": "Specializations",
+  "subtitle": "Explore and manage the medical specialties available at your clinic.",
+  "search": "Search specializations...",
+  "refresh": "Refresh",
+  "add": "Add specialization",
+  "empty": "No specializations found.",
+  "filters": {
+    "all": "All specializations",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "table": {
+    "name": "Specialization",
+    "description": "Description",
+    "doctors": "Doctors",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "actions": {
+    "view": "View details",
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Create specialization",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "form": {
+    "createTitle": "Add specialization",
+    "editTitle": "Edit specialization",
+    "subtitle": "Enter the medical specialization details below.",
+    "name": "Specialization name",
+    "description": "Description",
+    "descriptionHint": "Optional, maximum 500 characters.",
+    "isActive": "Active specialization"
+  },
+  "details": {
+    "title": "Specialization details",
+    "createdAt": "Created on",
+    "updatedAt": "Last updated"
+  },
+  "delete": {
+    "title": "Delete specialization",
+    "confirm": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+    "assigned": "This specialization cannot be deleted because it has doctors assigned to it."
+  },
+  "validation": {
+    "name": "Name must contain between 2 and 100 characters.",
+    "description": "Description cannot exceed 500 characters."
+  },
+  "pagination": {
+    "rowsPerPage": "Rows per page:"
+  },
+  "errors": {
+    "load": "Unable to load specializations. Please try again.",
+    "save": "Unable to save specialization.",
+    "delete": "Unable to delete specialization."
+  }
+}

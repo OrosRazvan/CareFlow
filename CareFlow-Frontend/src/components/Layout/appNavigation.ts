@@ -60,7 +60,7 @@ export const appNavigation: AppNavigationItem[] = [
     key: 'specializations',
     path: '/specializations',
     roles: ['Admin', 'Doctor', 'Receptionist'],
-    implemented: false,
+    implemented: true,
   },
   {
     key: 'users',

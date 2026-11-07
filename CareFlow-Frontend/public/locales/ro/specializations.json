@@ -1,0 +1,64 @@
+{
+  "title": "Specializări",
+  "subtitle": "Explorează și gestionează specializările medicale disponibile în clinică.",
+  "search": "Caută specializări...",
+  "refresh": "Reîmprospătează",
+  "add": "Adaugă specializare",
+  "empty": "Nu au fost găsite specializări.",
+  "filters": {
+    "all": "Toate specializările",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "table": {
+    "name": "Specializare",
+    "description": "Descriere",
+    "doctors": "Medici",
+    "status": "Status",
+    "actions": "Acțiuni"
+  },
+  "status": {
+    "active": "Activă",
+    "inactive": "Inactivă"
+  },
+  "actions": {
+    "view": "Vezi detalii",
+    "edit": "Editează",
+    "delete": "Șterge",
+    "create": "Creează specializarea",
+    "save": "Salvează modificările",
+    "cancel": "Anulează",
+    "close": "Închide"
+  },
+  "form": {
+    "createTitle": "Adaugă specializare",
+    "editTitle": "Editează specializarea",
+    "subtitle": "Completează informațiile despre specializarea medicală.",
+    "name": "Numele specializării",
+    "description": "Descriere",
+    "descriptionHint": "Opțional, maximum 500 de caractere.",
+    "isActive": "Specializare activă"
+  },
+  "details": {
+    "title": "Detalii specializare",
+    "createdAt": "Data creării",
+    "updatedAt": "Ultima modificare"
+  },
+  "delete": {
+    "title": "Șterge specializarea",
+    "confirm": "Sigur dorești să ștergi specializarea „{{name}}”? Această acțiune este ireversibilă.",
+    "assigned": "Această specializare nu poate fi ștearsă deoarece are medici asociați."
+  },
+  "validation": {
+    "name": "Numele trebuie să conțină între 2 și 100 de caractere.",
+    "description": "Descrierea nu poate depăși 500 de caractere."
+  },
+  "pagination": {
+    "rowsPerPage": "Rânduri pe pagină:"
+  },
+  "errors": {
+    "load": "Specializările nu au putut fi încărcate. Încearcă din nou.",
+    "save": "Specializarea nu a putut fi salvată.",
+    "delete": "Specializarea nu a putut fi ștearsă."
+  }
+}
