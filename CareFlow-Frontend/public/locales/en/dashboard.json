@@ -1,0 +1,76 @@
+
+{
+  "title": "Dashboard",
+  "welcome": "Welcome back, {{name}}",
+  "numberLocale": "en-US",
+  "roles": {
+    "Admin": "Administrator",
+    "Doctor": "Doctor",
+    "Receptionist": "Receptionist"
+  },
+  "descriptions": {
+    "Admin": "Monitor your clinic's activity and performance.",
+    "Doctor": "View your appointments and medical activity.",
+    "Receptionist": "Manage daily appointments and patient activity."
+  },
+  "navigation": {
+    "workspace": "Workspace",
+    "dashboard": "Overview",
+    "patients": "Patients",
+    "appointments": "Appointments",
+    "medicalRecords": "Medical Records",
+    "prescriptions": "Prescriptions",
+    "doctors": "Doctors",
+    "specializations": "Specializations",
+    "users": "Users",
+    "reports": "Reports",
+    "comingSoon": "Coming soon"
+  },
+  "header": {
+    "openMenu": "Open menu",
+    "changePassword": "Change password",
+    "logout": "Log out"
+  },
+  "sidebar": {
+    "footer": "Clinic management system"
+  },
+  "quickAccess": {
+    "title": "Quick access",
+    "comingSoon": "This section will be available soon."
+  },
+  "overview": {
+    "error": "Unable to load dashboard data.",
+    "retry": "Retry",
+    "empty": "No data available."
+  },
+  "statistics": {
+    "totalUsers": "Total users",
+    "activeUsers": "Active users",
+    "totalPatients": "Total patients",
+    "activePatients": "Active patients",
+    "totalDoctors": "Total doctors",
+    "activeDoctors": "Active doctors",
+    "totalSpecializations": "Specializations",
+    "totalAppointments": "Total appointments",
+    "todayAppointments": "Today's appointments",
+    "upcomingAppointments": "Upcoming appointments",
+    "scheduledAppointments": "Scheduled appointments",
+    "confirmedAppointments": "Confirmed appointments",
+    "completedAppointments": "Completed appointments",
+    "cancelledAppointments": "Cancelled appointments",
+    "totalMedicalRecords": "Medical records",
+    "totalPrescriptions": "Prescriptions"
+  },
+  "charts": {
+    "appointments": "Monthly appointments",
+    "statuses": "Appointment statuses",
+    "specializations": "Doctors by specialization"
+  },
+  "appointmentStatuses": {
+    "Scheduled": "Scheduled",
+    "Confirmed": "Confirmed",
+    "Completed": "Completed",
+    "Cancelled": "Cancelled"
+  },
+  "workspace": "CLINIC WORKSPACE"
+}
