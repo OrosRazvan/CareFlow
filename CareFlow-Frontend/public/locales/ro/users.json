@@ -1,0 +1,100 @@
+{
+  "title": "Gestionarea utilizatorilor",
+  "subtitle": "Gestionează conturile angajaților, rolurile și accesul în clinică.",
+  "search": "Caută după nume sau email...",
+  "refresh": "Reîmprospătează",
+  "empty": "Nu au fost găsiți utilizatori.",
+  "you": "Tu",
+  "filters": {
+    "allRoles": "Toate rolurile",
+    "allStatuses": "Toate statusurile"
+  },
+  "roles": {
+    "Admin": "Administrator",
+    "Doctor": "Medic",
+    "Receptionist": "Recepționer"
+  },
+  "status": {
+    "active": "Activ",
+    "inactive": "Inactiv"
+  },
+  "table": {
+    "user": "Utilizator",
+    "email": "Email",
+    "role": "Rol",
+    "status": "Status",
+    "actions": "Acțiuni"
+  },
+  "actions": {
+    "view": "Vezi detalii",
+    "edit": "Editează utilizatorul",
+    "changeRole": "Schimbă rolul",
+    "activate": "Activează",
+    "deactivate": "Dezactivează",
+    "cancel": "Anulează",
+    "close": "Închide",
+    "save": "Salvează modificările",
+    "confirm": "Confirmă",
+    "add": "Adaugă utilizator",
+    "create": "Creează utilizator",
+    "delete": "Șterge utilizator"
+  },
+  "form": {
+    "firstName": "Prenume",
+    "lastName": "Nume",
+    "email": "Adresă de email",
+    "role": "Rolul utilizatorului",
+    "password": "Parolă",
+    "confirmPassword": "Confirmă parola",
+    "isActive": "Cont activ"
+  },
+  "details": {
+    "title": "Detalii utilizator",
+    "createdAt": "Data creării",
+    "updatedAt": "Ultima modificare"
+  },
+  "edit": {
+    "title": "Editează utilizatorul",
+    "subtitle": "Actualizează informațiile personale și datele de contact."
+  },
+  "roleDialog": {
+    "title": "Schimbă rolul utilizatorului",
+    "subtitle": "Selectează noul rol pentru {{name}}. Utilizatorul poate fi nevoit să se autentifice din nou."
+  },
+  "statusDialog": {
+    "activateTitle": "Activează contul",
+    "deactivateTitle": "Dezactivează contul",
+    "activateConfirm": "Sigur dorești să activezi contul lui {{name}}?",
+    "deactivateConfirm": "Sigur dorești să dezactivezi contul lui {{name}}?",
+    "deactivateWarning": "Dezactivarea contului revocă tokenurile de reîmprospătare active și împiedică accesul autentificat ulterior."
+  },
+  "validation": {
+    "name": "Trebuie să conțină între 2 și 100 de caractere.",
+    "email": "Introdu o adresă de email validă (maximum 255 de caractere).",
+    "password": "Parola trebuie să conțină între 8 și 128 de caractere.",
+    "confirmPassword": "Parolele trebuie să coincidă."
+  },
+  "pagination": {
+    "rowsPerPage": "Rânduri pe pagină:"
+  },
+  "errors": {
+    "load": "Utilizatorii nu au putut fi încărcați. Încearcă din nou.",
+    "save": "Utilizatorul nu a putut fi actualizat.",
+    "role": "Rolul utilizatorului nu a putut fi schimbat.",
+    "status": "Statusul contului nu a putut fi schimbat.",
+    "ownRole": "Nu îți poți elimina propriul rol de administrator.",
+    "ownStatus": "Nu îți poți dezactiva propriul cont.",
+    "create": "Utilizatorul nu a putut fi creat.",
+    "delete": "Utilizatorul nu a putut fi șters.",
+    "ownDelete": "Nu îți poți șterge propriul cont."
+  },
+  "create": {
+    "title": "Adaugă utilizator",
+    "subtitle": "Creează un cont nou pentru un angajat și atribuie-i un rol."
+  },
+  "delete": {
+    "title": "Șterge utilizatorul",
+    "confirm": "Sigur dorești să ștergi definitiv contul utilizatorului {{name}}?",
+    "warning": "Această acțiune este ireversibilă. Conturile asociate medicilor sau datelor medicale ar trebui dezactivate."
+  }
+}

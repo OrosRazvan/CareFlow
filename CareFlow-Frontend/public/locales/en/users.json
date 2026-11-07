@@ -1,0 +1,100 @@
+{
+  "title": "User Management",
+  "subtitle": "Manage staff accounts, roles, and access to your clinic.",
+  "search": "Search by name or email...",
+  "refresh": "Refresh",
+  "empty": "No users found.",
+  "you": "You",
+  "filters": {
+    "allRoles": "All roles",
+    "allStatuses": "All statuses"
+  },
+  "roles": {
+    "Admin": "Administrator",
+    "Doctor": "Doctor",
+    "Receptionist": "Receptionist"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "table": {
+    "user": "User",
+    "email": "Email",
+    "role": "Role",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "actions": {
+    "view": "View details",
+    "edit": "Edit user",
+    "add": "Add user",
+    "create": "Create user",
+    "delete": "Delete user",
+    "changeRole": "Change role",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save changes",
+    "confirm": "Confirm"
+  },
+  "form": {
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email address",
+    "role": "User role",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "isActive": "Active account"
+  },
+  "details": {
+    "title": "User details",
+    "createdAt": "Created on",
+    "updatedAt": "Last updated"
+  },
+  "edit": {
+    "title": "Edit user",
+    "subtitle": "Update the user's personal and contact information."
+  },
+  "roleDialog": {
+    "title": "Change user role",
+    "subtitle": "Select a new role for {{name}}. The user's existing sessions may need to be renewed."
+  },
+  "statusDialog": {
+    "activateTitle": "Activate account",
+    "deactivateTitle": "Deactivate account",
+    "activateConfirm": "Are you sure you want to activate {{name}}?",
+    "deactivateConfirm": "Are you sure you want to deactivate {{name}}?",
+    "deactivateWarning": "Deactivating this account will revoke its active refresh tokens and prevent further authenticated access."
+  },
+  "validation": {
+    "name": "Must contain between 2 and 100 characters.",
+    "email": "Enter a valid email address (maximum 255 characters).",
+    "password": "Password must contain between 8 and 128 characters.",
+    "confirmPassword": "Passwords must match."
+  },
+  "pagination": {
+    "rowsPerPage": "Rows per page:"
+  },
+  "errors": {
+    "load": "Unable to load users. Please try again.",
+    "save": "Unable to update user.",
+    "role": "Unable to change user role.",
+    "status": "Unable to change account status.",
+    "ownRole": "You cannot remove your own administrator role.",
+    "ownStatus": "You cannot deactivate your own account.",
+    "create": "Unable to create user.",
+    "delete": "Unable to delete user.",
+    "ownDelete": "You cannot delete your own account."
+  },
+  "create": {
+    "title": "Add user",
+    "subtitle": "Create a new staff account and assign its access role."
+  },
+  "delete": {
+    "title": "Delete user",
+    "confirm": "Are you sure you want to permanently delete the account of {{name}}?",
+    "warning": "This action cannot be undone. Accounts linked to medical records or doctor profiles should be deactivated instead."
+  }
+}
