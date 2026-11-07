@@ -1,0 +1,93 @@
+
+{
+  "title": "Pacienți",
+  "subtitle": "Gestionează profilurile pacienților, datele de contact și informațiile medicale.",
+  "list": {
+    "title": "Lista pacienților",
+    "count": "{{count}} pacienți",
+    "appointments": "{{count}} programări",
+    "records": "{{count}} fișe medicale"
+  },
+  "columns": {
+    "patient": "Pacient",
+    "contact": "Telefon",
+    "activity": "Activitate medicală",
+    "status": "Status",
+    "actions": "Acțiuni"
+  },
+  "fields": {
+    "firstName": "Prenume",
+    "lastName": "Nume",
+    "dateOfBirth": "Data nașterii",
+    "gender": "Gen",
+    "phoneNumber": "Număr de telefon",
+    "email": "Adresă de email",
+    "address": "Adresă",
+    "emergencyContactName": "Nume contact de urgență",
+    "emergencyContactPhone": "Telefon contact de urgență",
+    "allergies": "Alergii",
+    "chronicConditions": "Afecțiuni cronice",
+    "isActive": "Pacient activ",
+    "appointmentsCount": "Programări",
+    "medicalRecordsCount": "Fișe medicale"
+  },
+  "gender": {
+    "male": "Masculin",
+    "female": "Feminin",
+    "other": "Altul",
+    "unknown": "Necunoscut"
+  },
+  "status": {
+    "active": "Activ",
+    "inactive": "Inactiv"
+  },
+  "filters": {
+    "search": "Caută după nume, email sau telefon...",
+    "all": "Toți pacienții"
+  },
+  "actions": {
+    "back": "Înapoi la dashboard",
+    "add": "Adaugă pacient",
+    "edit": "Editează pacient",
+    "view": "Vezi detalii",
+    "delete": "Șterge",
+    "save": "Salvează pacientul",
+    "cancel": "Anulează",
+    "refresh": "Reîmprospătează"
+  },
+  "form": {
+    "subtitle": "Completează informațiile pacientului.",
+    "personal": "Informații personale",
+    "contact": "Date de contact",
+    "emergency": "Contact de urgență",
+    "medical": "Informații medicale"
+  },
+  "details": {
+    "title": "Detalii pacient"
+  },
+  "delete": {
+    "title": "Șterge pacientul",
+    "message": "Sigur dorești să ștergi pacientul {{name}}? Această acțiune nu poate fi anulată.",
+    "hasHistory": "Acest pacient are programări sau fișe medicale și nu poate fi șters."
+  },
+  "pagination": {
+    "rowsPerPage": "Rânduri pe pagină:"
+  },
+  "empty": {
+    "title": "Nu au fost găsiți pacienți",
+    "description": "Încearcă să modifici căutarea sau filtrele."
+  },
+  "errors": {
+    "load": "Nu s-au putut încărca pacienții.",
+    "save": "Nu s-a putut salva pacientul.",
+    "delete": "Nu s-a putut șterge pacientul."
+  },
+  "validation": {
+    "required": "Acest câmp este obligatoriu.",
+    "invalid": "Verifică valoarea introdusă.",
+    "invalidPhone": "Introdu un număr de telefon valid.",
+    "invalidEmail": "Introdu o adresă de email validă.",
+    "invalidDate": "Introdu o dată validă.",
+    "futureDate": "Data nașterii nu poate fi în viitor."
+  }
+}

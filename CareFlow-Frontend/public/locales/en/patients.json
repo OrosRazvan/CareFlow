@@ -1,0 +1,93 @@
+
+{
+  "title": "Patients",
+  "subtitle": "Manage patient profiles, contact details and medical information.",
+  "list": {
+    "title": "Patient directory",
+    "count": "{{count}} patients",
+    "appointments": "{{count}} appointments",
+    "records": "{{count}} medical records"
+  },
+  "columns": {
+    "patient": "Patient",
+    "contact": "Phone number",
+    "activity": "Medical activity",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "fields": {
+    "firstName": "First name",
+    "lastName": "Last name",
+    "dateOfBirth": "Date of birth",
+    "gender": "Gender",
+    "phoneNumber": "Phone number",
+    "email": "Email address",
+    "address": "Address",
+    "emergencyContactName": "Emergency contact name",
+    "emergencyContactPhone": "Emergency contact phone",
+    "allergies": "Allergies",
+    "chronicConditions": "Chronic conditions",
+    "isActive": "Active patient",
+    "appointmentsCount": "Appointments",
+    "medicalRecordsCount": "Medical records"
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female",
+    "other": "Other",
+    "unknown": "Unknown"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "filters": {
+    "search": "Search by name, email or phone...",
+    "all": "All patients"
+  },
+  "actions": {
+    "back": "Back to dashboard",
+    "add": "Add patient",
+    "edit": "Edit patient",
+    "view": "View details",
+    "delete": "Delete",
+    "save": "Save patient",
+    "cancel": "Cancel",
+    "refresh": "Refresh"
+  },
+  "form": {
+    "subtitle": "Complete the patient information below.",
+    "personal": "Personal information",
+    "contact": "Contact information",
+    "emergency": "Emergency contact",
+    "medical": "Medical information"
+  },
+  "details": {
+    "title": "Patient details"
+  },
+  "delete": {
+    "title": "Delete patient",
+    "message": "Are you sure you want to delete {{name}}? This action cannot be undone.",
+    "hasHistory": "This patient has appointments or medical records and cannot be deleted."
+  },
+  "pagination": {
+    "rowsPerPage": "Rows per page:"
+  },
+  "empty": {
+    "title": "No patients found",
+    "description": "Try adjusting your search or filters."
+  },
+  "errors": {
+    "load": "Unable to load patients.",
+    "save": "Unable to save patient.",
+    "delete": "Unable to delete patient."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "invalid": "Please check this field.",
+    "invalidPhone": "Enter a valid phone number.",
+    "invalidEmail": "Enter a valid email address.",
+    "invalidDate": "Enter a valid date.",
+    "futureDate": "Date of birth cannot be in the future."
+  }
+}

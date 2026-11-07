@@ -1,12 +1,13 @@
+
 import type { ReactNode } from 'react';
 import { Box, CircularProgress } from '@mui/material';
-import { Navigate, useLocation } from 'react-router';
+import { Navigate, Outlet, useLocation } from 'react-router';
 
 import { useAuth } from '../hooks/useAuth';
 import type { UserRole } from '../types/authTypes';
 
 interface PrivateRouteProps {
-  children: ReactNode;
+  children?: ReactNode;
   allowedRoles?: UserRole[];
 }
 
@@ -21,10 +22,11 @@ export const PrivateRoute = ({
     return (
       <Box
         sx={{
-          minHeight: '100vh',
+          minHeight: '100dvh',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+          bgcolor: 'background.default',
         }}
       >
         <CircularProgress />
@@ -42,12 +44,9 @@ export const PrivateRoute = ({
     );
   }
 
-  if (
-    allowedRoles &&
-    !allowedRoles.includes(user.role)
-  ) {
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
     return <Navigate to="/" replace />;
   }
 
-  return children;
+  return children ?? <Outlet />;
 };

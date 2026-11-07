@@ -16,23 +16,23 @@ import {
   MenuRounded,
   LockOutlined,
 } from '@mui/icons-material';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 
-import { useAuth } from '../../../hooks/useAuth';
-import { authCookies } from '../../../lib/authCookies';
-import { publicApi } from '../../../api/axiosInstance';
+import { useAuth } from '../../hooks/useAuth';
+import { authCookies } from '../../lib/authCookies';
+import { publicApi } from '../../api/axiosInstance';
+import { appNavigation } from './appNavigation';
 
-interface DashboardHeaderProps {
+interface AppHeaderProps {
   onMenuClick: () => void;
 }
 
-export const DashboardHeader = ({
-  onMenuClick,
-}: DashboardHeaderProps) => {
+export const AppHeader = ({ onMenuClick }: AppHeaderProps) => {
   const { t, i18n } = useTranslation('dashboard');
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const queryClient = useQueryClient();
 
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -46,6 +46,17 @@ export const DashboardHeader = ({
     .filter(Boolean)
     .map((value) => value?.charAt(0).toUpperCase())
     .join('');
+
+  const currentSection = appNavigation.find(
+    (item) =>
+      location.pathname === item.path ||
+      (item.path !== '/' &&
+        location.pathname.startsWith(`${item.path}/`)),
+  );
+
+  const pageTitle = currentSection
+    ? t(`navigation.${currentSection.key}`)
+    : t('title');
 
   const handleLogout = async () => {
     if (loggingOut) return;
@@ -62,9 +73,7 @@ export const DashboardHeader = ({
 
     if (refreshToken) {
       try {
-        await publicApi.post('/auth/logout', {
-          refreshToken,
-        });
+        await publicApi.post('/auth/logout', { refreshToken });
       } catch {
         return;
       }
@@ -73,28 +82,23 @@ export const DashboardHeader = ({
 
   return (
     <Box
+      component="header"
       sx={{
         height: 72,
+        flexShrink: 0,
         px: { xs: 2, sm: 3.5 },
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        bgcolor: '#FFFFFF',
-        borderBottom: '1px solid #E8EEEC',
+        bgcolor: 'background.paper',
+        borderBottom: 1,
+        borderColor: 'divider',
       }}
     >
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 1.5,
-        }}
-      >
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
         <IconButton
           onClick={onMenuClick}
-          sx={{
-            display: { xs: 'flex', md: 'none' },
-          }}
+          sx={{ display: { xs: 'flex', md: 'none' } }}
           aria-label={t('header.openMenu')}
         >
           <MenuRounded />
@@ -105,21 +109,19 @@ export const DashboardHeader = ({
             sx={{
               fontSize: 15,
               fontWeight: 700,
-              color: '#172D35',
+              color: 'text.primary',
             }}
           >
-            {t('title')}
+            {pageTitle}
           </Typography>
 
           <Typography
             sx={{
               fontSize: 11.5,
-              color: '#91A0A3',
+              color: 'text.secondary',
             }}
           >
-            {user?.role
-              ? t(`roles.${user.role}`)
-              : ''}
+            {user?.role ? t(`roles.${user.role}`) : ''}
           </Typography>
         </Box>
       </Box>
@@ -133,21 +135,15 @@ export const DashboardHeader = ({
       >
         <Select
           size="small"
-          value={
-            i18n.resolvedLanguage === 'ro'
-              ? 'ro'
-              : 'en'
-          }
+          value={i18n.resolvedLanguage === 'ro' ? 'ro' : 'en'}
           onChange={(event) => {
-            void i18n.changeLanguage(
-              event.target.value,
-            );
+            void i18n.changeLanguage(event.target.value);
           }}
           startAdornment={
             <LanguageRounded
               sx={{
                 fontSize: 17,
-                color: '#829497',
+                color: 'text.secondary',
                 mr: 0.5,
               }}
             />
@@ -155,27 +151,17 @@ export const DashboardHeader = ({
           sx={{
             height: 36,
             fontSize: 12,
-            borderRadius: '9px',
-            '& .MuiOutlinedInput-notchedOutline': {
-              borderColor: '#E2E9E7',
-            },
+            borderRadius: 2,
           }}
         >
-          <MenuItem value="en">
-            English
-          </MenuItem>
-
-          <MenuItem value="ro">
-            Română
-          </MenuItem>
+          <MenuItem value="en">English</MenuItem>
+          <MenuItem value="ro">Română</MenuItem>
         </Select>
 
         <Box
           component="button"
           type="button"
-          onClick={(event) => {
-            setAnchorEl(event.currentTarget);
-          }}
+          onClick={(event) => setAnchorEl(event.currentTarget)}
           aria-label={fullName}
           aria-haspopup="menu"
           aria-expanded={Boolean(anchorEl)}
@@ -189,8 +175,9 @@ export const DashboardHeader = ({
             border: 0,
             bgcolor: 'transparent',
             fontFamily: 'inherit',
+            color: 'text.primary',
             '&:hover': {
-              bgcolor: '#F4F7F6',
+              bgcolor: 'action.hover',
             },
           }}
         >
@@ -198,8 +185,8 @@ export const DashboardHeader = ({
             sx={{
               width: 35,
               height: 35,
-              bgcolor: '#E3F0ED',
-              color: '#176B70',
+              bgcolor: 'action.selected',
+              color: 'primary.main',
               fontSize: 12,
               fontWeight: 700,
             }}
@@ -209,13 +196,10 @@ export const DashboardHeader = ({
 
           <Typography
             sx={{
-              display: {
-                xs: 'none',
-                sm: 'block',
-              },
+              display: { xs: 'none', sm: 'block' },
               fontSize: 12.5,
               fontWeight: 600,
-              color: '#344B52',
+              color: 'text.primary',
             }}
           >
             {fullName}
@@ -231,33 +215,19 @@ export const DashboardHeader = ({
               sx: {
                 minWidth: 210,
                 mt: 1,
-                borderRadius: '12px',
-                boxShadow:
-                  '0 12px 36px rgba(20,45,50,0.1)',
+                borderRadius: 3,
               },
             },
           }}
         >
-          <Box
-            sx={{
-              px: 2,
-              py: 1.2,
-            }}
-          >
-            <Typography
-              sx={{
-                fontSize: 12.5,
-                fontWeight: 700,
-                color: '#203A42',
-              }}
-            >
+          <Box sx={{ px: 2, py: 1.2 }}>
+            <Typography sx={{ fontSize: 12.5, fontWeight: 700 }}>
               {fullName}
             </Typography>
-
             <Typography
               sx={{
                 fontSize: 11,
-                color: '#89989C',
+                color: 'text.secondary',
                 overflowWrap: 'anywhere',
               }}
             >
@@ -270,11 +240,7 @@ export const DashboardHeader = ({
               setAnchorEl(null);
               navigate('/change-password');
             }}
-            sx={{
-              gap: 1.5,
-              fontSize: 12.5,
-              color: '#344B52',
-            }}
+            sx={{ gap: 1.5, fontSize: 12.5 }}
           >
             <LockOutlined fontSize="small" />
             {t('header.changePassword')}
@@ -282,16 +248,11 @@ export const DashboardHeader = ({
 
           <MenuItem
             disabled={loggingOut}
-            onClick={() => {
-              void handleLogout();
-            }}
+            onClick={() => void handleLogout()}
             sx={{
               gap: 1.5,
               fontSize: 12.5,
-              color: '#B14C4C',
-              '&:hover': {
-                bgcolor: '#FFF4F3',
-              },
+              color: 'error.main',
             }}
           >
             <LogoutRounded fontSize="small" />
