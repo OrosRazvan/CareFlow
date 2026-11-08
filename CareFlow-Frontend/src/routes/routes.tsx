@@ -22,6 +22,7 @@ export const router = createBrowserRouter([
   ...loginRoutes,
   ...registerRoutes,
   ...forgotPasswordRoutes,
+  ...changePasswordRoutes,
   {
     element: (
       <PrivateRoute>
@@ -31,7 +32,6 @@ export const router = createBrowserRouter([
     children: [
       ...dashboardRoutes,
       ...patientsRoutes,
-      ...changePasswordRoutes,
       ...doctorsRoutes,
       ...specializationsRoutes,
       ...usersRoutes,
