@@ -1,0 +1,73 @@
+
+{
+  "title": "Fișe medicale",
+  "subtitle": "Gestionează consultațiile, diagnosticele, tratamentele și istoricul medical al pacienților.",
+  "toolbar": {
+    "search": "Caută pacient, simptome sau diagnostic",
+    "doctor": "Medic",
+    "allDoctors": "Toți medicii",
+    "from": "De la",
+    "to": "Până la"
+  },
+  "table": {
+    "patient": "Pacient",
+    "doctor": "Medic",
+    "date": "Data consultației",
+    "diagnosis": "Diagnostic",
+    "prescriptions": "Rețete",
+    "actions": "Acțiuni",
+    "empty": "Nu au fost găsite fișe medicale"
+  },
+  "actions": {
+    "add": "Fișă medicală nouă",
+    "refresh": "Reîmprospătează",
+    "view": "Vezi detalii",
+    "edit": "Editează",
+    "delete": "Șterge",
+    "save": "Salvează modificările",
+    "create": "Creează fișa medicală",
+    "cancel": "Renunță",
+    "close": "Închide"
+  },
+  "form": {
+    "createTitle": "Adaugă fișă medicală",
+    "editTitle": "Editează fișa medicală",
+    "subtitle": "Completează informațiile consultației și constatările medicale.",
+    "patient": "Pacient",
+    "appointment": "Programare finalizată",
+    "appointmentHint": "Opțional. Pot fi asociate doar programările finalizate.",
+    "noAppointment": "Fără programare asociată",
+    "consultationDate": "Data și ora consultației",
+    "symptoms": "Simptome",
+    "diagnosis": "Diagnostic",
+    "treatment": "Tratament",
+    "notes": "Note suplimentare",
+    "recommendations": "Recomandări"
+  },
+  "details": {
+    "title": "Detalii fișă medicală",
+    "patient": "Pacient",
+    "doctor": "Medic",
+    "date": "Consultație",
+    "prescriptions": "Rețete"
+  },
+  "delete": {
+    "title": "Șterge fișa medicală",
+    "subtitle": "Sigur dorești să ștergi definitiv fișa medicală a pacientului {{patient}}?",
+    "blocked": "Fișa medicală nu poate fi ștearsă deoarece are rețete asociate."
+  },
+  "validation": {
+    "required": "Acest câmp este obligatoriu.",
+    "requiredText": "Introdu între 3 și 2000 de caractere.",
+    "maxLength": "Maximum 3000 de caractere.",
+    "futureDate": "Data consultației nu poate fi în viitor.",
+    "dateRange": "Data de început nu poate fi după data de sfârșit."
+  },
+  "errors": {
+    "load": "Fișele medicale nu au putut fi încărcate.",
+    "details": "Detaliile fișei medicale nu au putut fi încărcate.",
+    "save": "Fișa medicală nu a putut fi salvată.",
+    "delete": "Fișa medicală nu a putut fi ștearsă.",
+    "options": "Pacienții sau programările finalizate nu au putut fi încărcate."
+  }
+}

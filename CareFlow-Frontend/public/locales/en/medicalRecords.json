@@ -1,0 +1,73 @@
+
+{
+  "title": "Medical Records",
+  "subtitle": "Manage consultations, diagnoses, treatments and patient medical history.",
+  "toolbar": {
+    "search": "Search patients, symptoms or diagnoses",
+    "doctor": "Doctor",
+    "allDoctors": "All doctors",
+    "from": "From",
+    "to": "To"
+  },
+  "table": {
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "date": "Consultation date",
+    "diagnosis": "Diagnosis",
+    "prescriptions": "Prescriptions",
+    "actions": "Actions",
+    "empty": "No medical records found"
+  },
+  "actions": {
+    "add": "New medical record",
+    "refresh": "Refresh",
+    "view": "View details",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save changes",
+    "create": "Create medical record",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "form": {
+    "createTitle": "Create Medical Record",
+    "editTitle": "Edit Medical Record",
+    "subtitle": "Record the patient's consultation and clinical findings.",
+    "patient": "Patient",
+    "appointment": "Completed appointment",
+    "appointmentHint": "Optional. Only completed appointments can be linked.",
+    "noAppointment": "No linked appointment",
+    "consultationDate": "Consultation date and time",
+    "symptoms": "Symptoms",
+    "diagnosis": "Diagnosis",
+    "treatment": "Treatment",
+    "notes": "Additional notes",
+    "recommendations": "Recommendations"
+  },
+  "details": {
+    "title": "Medical Record Details",
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "date": "Consultation",
+    "prescriptions": "Prescriptions"
+  },
+  "delete": {
+    "title": "Delete Medical Record",
+    "subtitle": "Are you sure you want to permanently delete the medical record for {{patient}}?",
+    "blocked": "This medical record cannot be deleted because it has associated prescriptions."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "requiredText": "Enter between 3 and 2000 characters.",
+    "maxLength": "Maximum 3000 characters.",
+    "futureDate": "The consultation date cannot be in the future.",
+    "dateRange": "The start date cannot be later than the end date."
+  },
+  "errors": {
+    "load": "Could not load medical records.",
+    "details": "Could not load medical record details.",
+    "save": "Could not save the medical record.",
+    "delete": "Could not delete the medical record.",
+    "options": "Could not load patients or completed appointments."
+  }
+}
