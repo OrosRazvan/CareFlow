@@ -1,0 +1,88 @@
+
+{
+  "title": "Gestionarea programărilor",
+  "subtitle": "Planifică și gestionează programările pacienților din clinică.",
+  "toolbar": {
+    "search": "Caută pacient, medic sau motiv",
+    "status": "Status",
+    "allStatuses": "Toate statusurile",
+    "from": "De la",
+    "to": "Până la"
+  },
+  "table": {
+    "patient": "Pacient",
+    "doctor": "Medic",
+    "date": "Data și ora",
+    "reason": "Motiv",
+    "status": "Status",
+    "actions": "Acțiuni",
+    "empty": "Nu au fost găsite programări"
+  },
+  "statuses": {
+    "Scheduled": "Programată",
+    "Confirmed": "Confirmată",
+    "Completed": "Finalizată",
+    "Cancelled": "Anulată",
+    "NoShow": "Neprezentare"
+  },
+  "actions": {
+    "add": "Programare nouă",
+    "refresh": "Reîmprospătează",
+    "view": "Vezi detalii",
+    "edit": "Editează",
+    "status": "Schimbă statusul",
+    "delete": "Șterge",
+    "save": "Salvează modificările",
+    "create": "Creează programarea",
+    "confirm": "Confirmă",
+    "cancel": "Renunță",
+    "close": "Închide"
+  },
+  "form": {
+    "createTitle": "Adaugă programare",
+    "editTitle": "Editează programarea",
+    "patient": "Pacient",
+    "doctor": "Medic",
+    "startTime": "Ora de început",
+    "endTime": "Ora de sfârșit",
+    "reason": "Motivul programării",
+    "notes": "Note suplimentare"
+  },
+  "details": {
+    "title": "Detalii programare",
+    "specialization": "Specializare",
+    "medicalRecord": "Fișă medicală",
+    "createdAt": "Data creării",
+    "updatedAt": "Ultima modificare"
+  },
+  "statusDialog": {
+    "title": "Modifică statusul programării",
+    "subtitle": "Selectează noul status pentru programarea pacientului {{patient}}."
+  },
+  "deleteDialog": {
+    "title": "Șterge programarea",
+    "subtitle": "Sigur dorești să ștergi definitiv programarea pacientului {{patient}}?",
+    "blocked": "Programarea nu poate fi ștearsă deoarece este finalizată sau are o fișă medicală asociată."
+  },
+  "validation": {
+    "required": "Selectează o opțiune.",
+    "invalidDate": "Introdu o dată și o oră valide.",
+    "endAfterStart": "Ora de sfârșit trebuie să fie după ora de început.",
+    "futureDate": "Programarea trebuie să fie în viitor.",
+    "reason": "Motivul trebuie să conțină între 3 și 500 de caractere.",
+    "notes": "Notele nu pot depăși 2000 de caractere.",
+    "dateRange": "Data de început nu poate fi după data de sfârșit."
+  },
+  "errors": {
+    "load": "Programările nu au putut fi încărcate.",
+    "details": "Detaliile programării nu au putut fi încărcate.",
+    "save": "Programarea nu a putut fi salvată.",
+    "status": "Statusul programării nu a putut fi modificat.",
+    "delete": "Programarea nu a putut fi ștearsă.",
+    "options": "Pacienții sau medicii nu au putut fi încărcați."
+  },
+  "common": {
+    "yes": "Da",
+    "no": "Nu"
+  }
+}

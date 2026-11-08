@@ -36,7 +36,7 @@ export const appNavigation: AppNavigationItem[] = [
     key: 'appointments',
     path: '/appointments',
     roles: ['Admin', 'Doctor', 'Receptionist'],
-    implemented: false,
+    implemented: true,
   },
   {
     key: 'medicalRecords',
