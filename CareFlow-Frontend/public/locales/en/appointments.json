@@ -1,0 +1,88 @@
+
+{
+  "title": "Appointment Management",
+  "subtitle": "Schedule and manage patient appointments across your clinic.",
+  "toolbar": {
+    "search": "Search patient, doctor or reason",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "from": "From",
+    "to": "To"
+  },
+  "table": {
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "date": "Date & time",
+    "reason": "Reason",
+    "status": "Status",
+    "actions": "Actions",
+    "empty": "No appointments found"
+  },
+  "statuses": {
+    "Scheduled": "Scheduled",
+    "Confirmed": "Confirmed",
+    "Completed": "Completed",
+    "Cancelled": "Cancelled",
+    "NoShow": "No-show"
+  },
+  "actions": {
+    "add": "New appointment",
+    "refresh": "Refresh",
+    "view": "View details",
+    "edit": "Edit",
+    "status": "Change status",
+    "delete": "Delete",
+    "save": "Save changes",
+    "create": "Create appointment",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "form": {
+    "createTitle": "Create Appointment",
+    "editTitle": "Edit Appointment",
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "startTime": "Start time",
+    "endTime": "End time",
+    "reason": "Reason for appointment",
+    "notes": "Additional notes"
+  },
+  "details": {
+    "title": "Appointment Details",
+    "specialization": "Specialization",
+    "medicalRecord": "Medical record",
+    "createdAt": "Created at",
+    "updatedAt": "Last updated"
+  },
+  "statusDialog": {
+    "title": "Update Appointment Status",
+    "subtitle": "Choose a new status for {{patient}}'s appointment."
+  },
+  "deleteDialog": {
+    "title": "Delete Appointment",
+    "subtitle": "Are you sure you want to permanently delete {{patient}}'s appointment?",
+    "blocked": "This appointment cannot be deleted because it is completed or has a medical record."
+  },
+  "validation": {
+    "required": "Please select an option.",
+    "invalidDate": "Please enter a valid date and time.",
+    "endAfterStart": "End time must be later than start time.",
+    "futureDate": "The appointment must be scheduled in the future.",
+    "reason": "Reason must contain between 3 and 500 characters.",
+    "notes": "Notes cannot exceed 2000 characters.",
+    "dateRange": "The start date cannot be later than the end date."
+  },
+  "errors": {
+    "load": "Could not load appointments.",
+    "details": "Could not load appointment details.",
+    "save": "Could not save the appointment.",
+    "status": "Could not update appointment status.",
+    "delete": "Could not delete the appointment.",
+    "options": "Could not load patients or doctors."
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No"
+  }
+}
