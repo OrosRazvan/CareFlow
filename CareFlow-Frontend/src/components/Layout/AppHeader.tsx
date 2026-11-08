@@ -8,10 +8,13 @@ import {
   Menu,
   MenuItem,
   Select,
+  Tooltip,
   Typography,
 } from '@mui/material';
 import {
+  DarkModeOutlined,
   LanguageRounded,
+  LightModeOutlined,
   LogoutRounded,
   MenuRounded,
   LockOutlined,
@@ -23,6 +26,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { authCookies } from '../../lib/authCookies';
 import { publicApi } from '../../api/axiosInstance';
 import { appNavigation } from './appNavigation';
+import { useAppTheme } from '../../hooks/useAppTheme';
 
 interface AppHeaderProps {
   onMenuClick: () => void;
@@ -31,11 +35,15 @@ interface AppHeaderProps {
 export const AppHeader = ({ onMenuClick }: AppHeaderProps) => {
   const { t, i18n } = useTranslation('dashboard');
   const { user } = useAuth();
+  const { mode, toggleTheme } = useAppTheme();
+
   const navigate = useNavigate();
   const location = useLocation();
   const queryClient = useQueryClient();
 
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(
+    null,
+  );
   const [loggingOut, setLoggingOut] = useState(false);
 
   const fullName = [user?.firstName, user?.lastName]
@@ -73,7 +81,9 @@ export const AppHeader = ({ onMenuClick }: AppHeaderProps) => {
 
     if (refreshToken) {
       try {
-        await publicApi.post('/auth/logout', { refreshToken });
+        await publicApi.post('/auth/logout', {
+          refreshToken,
+        });
       } catch {
         return;
       }
@@ -95,16 +105,25 @@ export const AppHeader = ({ onMenuClick }: AppHeaderProps) => {
         borderColor: 'divider',
       }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 1.5,
+          minWidth: 0,
+        }}
+      >
         <IconButton
           onClick={onMenuClick}
-          sx={{ display: { xs: 'flex', md: 'none' } }}
+          sx={{
+            display: { xs: 'flex', md: 'none' },
+          }}
           aria-label={t('header.openMenu')}
         >
           <MenuRounded />
         </IconButton>
 
-        <Box>
+        <Box sx={{ minWidth: 0 }}>
           <Typography
             sx={{
               fontSize: 15,
@@ -130,12 +149,15 @@ export const AppHeader = ({ onMenuClick }: AppHeaderProps) => {
         sx={{
           display: 'flex',
           alignItems: 'center',
-          gap: { xs: 1, sm: 2 },
+          gap: { xs: 0.75, sm: 1.5 },
+          flexShrink: 0,
         }}
       >
         <Select
           size="small"
-          value={i18n.resolvedLanguage === 'ro' ? 'ro' : 'en'}
+          value={
+            i18n.resolvedLanguage === 'ro' ? 'ro' : 'en'
+          }
           onChange={(event) => {
             void i18n.changeLanguage(event.target.value);
           }}
@@ -152,16 +174,60 @@ export const AppHeader = ({ onMenuClick }: AppHeaderProps) => {
             height: 36,
             fontSize: 12,
             borderRadius: 2,
+            '& .MuiSelect-select': {
+              py: 0.75,
+            },
           }}
         >
           <MenuItem value="en">English</MenuItem>
           <MenuItem value="ro">Română</MenuItem>
         </Select>
 
+        <Tooltip
+          title={
+            mode === 'light'
+              ? 'Switch to dark mode'
+              : 'Switch to light mode'
+          }
+          arrow
+        >
+          <IconButton
+            onClick={toggleTheme}
+            aria-label={
+              mode === 'light'
+                ? 'Switch to dark mode'
+                : 'Switch to light mode'
+            }
+            sx={{
+              width: 36,
+              height: 36,
+              borderRadius: 2,
+              border: 1,
+              borderColor: 'divider',
+              color: 'text.secondary',
+              bgcolor: 'background.paper',
+              transition:
+                'background-color 180ms ease, color 180ms ease',
+              '&:hover': {
+                bgcolor: 'action.hover',
+                color: 'primary.main',
+              },
+            }}
+          >
+            {mode === 'light' ? (
+              <DarkModeOutlined sx={{ fontSize: 20 }} />
+            ) : (
+              <LightModeOutlined sx={{ fontSize: 20 }} />
+            )}
+          </IconButton>
+        </Tooltip>
+
         <Box
           component="button"
           type="button"
-          onClick={(event) => setAnchorEl(event.currentTarget)}
+          onClick={(event) =>
+            setAnchorEl(event.currentTarget)
+          }
           aria-label={fullName}
           aria-haspopup="menu"
           aria-expanded={Boolean(anchorEl)}
@@ -221,9 +287,15 @@ export const AppHeader = ({ onMenuClick }: AppHeaderProps) => {
           }}
         >
           <Box sx={{ px: 2, py: 1.2 }}>
-            <Typography sx={{ fontSize: 12.5, fontWeight: 700 }}>
+            <Typography
+              sx={{
+                fontSize: 12.5,
+                fontWeight: 700,
+              }}
+            >
               {fullName}
             </Typography>
+
             <Typography
               sx={{
                 fontSize: 11,
@@ -240,7 +312,10 @@ export const AppHeader = ({ onMenuClick }: AppHeaderProps) => {
               setAnchorEl(null);
               navigate('/change-password');
             }}
-            sx={{ gap: 1.5, fontSize: 12.5 }}
+            sx={{
+              gap: 1.5,
+              fontSize: 12.5,
+            }}
           >
             <LockOutlined fontSize="small" />
             {t('header.changePassword')}

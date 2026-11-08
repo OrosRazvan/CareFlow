@@ -4,7 +4,6 @@ import ReactDOM from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { ThemeProvider, CssBaseline } from '@mui/material';
 import { SnackbarProvider } from 'notistack';
 
 import './config/i18n';
@@ -12,14 +11,12 @@ import './config/i18n';
 import { router } from './routes/routes';
 import { queryClient } from './lib/queryClient';
 import { AuthProvider } from './context/AuthContext';
-import { theme } from './config/theme';
+import { AppThemeProvider } from './context/ThemeContext';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
-
+      <AppThemeProvider>
         <SnackbarProvider
           maxSnack={3}
           autoHideDuration={3500}
@@ -32,7 +29,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             <RouterProvider router={router} />
           </AuthProvider>
         </SnackbarProvider>
-      </ThemeProvider>
+      </AppThemeProvider>
 
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
