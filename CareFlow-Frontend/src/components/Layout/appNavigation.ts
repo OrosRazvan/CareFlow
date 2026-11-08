@@ -66,7 +66,7 @@ export const appNavigation: AppNavigationItem[] = [
     key: 'users',
     path: '/users',
     roles: ['Admin'],
-    implemented: false,
+    implemented: true,
   },
   {
     key: 'reports',

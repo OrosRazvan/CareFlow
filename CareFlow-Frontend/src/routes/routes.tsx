@@ -12,6 +12,7 @@ import { PrivateRoute } from './PrivateRoute';
 import { AppLayout } from '../components/Layout/AppLayout';
 import { doctorsRoutes } from '../pages/Doctors/doctorsRoutes';
 import { specializationsRoutes } from '../pages/Specializations/specializationsRoutes';
+import { usersRoutes } from '../pages/Users/usersRoutes';
 
 export const router = createBrowserRouter([
   ...loginRoutes,
@@ -29,6 +30,7 @@ export const router = createBrowserRouter([
       ...changePasswordRoutes,
       ...doctorsRoutes,
       ...specializationsRoutes,
+      ...usersRoutes,
     ],
   },
 ] satisfies RouteObject[]);
