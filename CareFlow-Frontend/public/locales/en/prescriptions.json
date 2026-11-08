@@ -1,0 +1,71 @@
+
+{
+  "title": "Prescriptions",
+  "subtitle": "Manage medications and prescriptions associated with patient medical records.",
+  "toolbar": {
+    "search": "Search medication, patient or diagnosis"
+  },
+  "table": {
+    "medication": "Medication",
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "dosage": "Dosage",
+    "duration": "Duration",
+    "createdAt": "Created",
+    "actions": "Actions",
+    "empty": "No prescriptions found",
+    "notSpecified": "Not specified",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
+  },
+  "actions": {
+    "add": "New prescription",
+    "refresh": "Refresh",
+    "view": "View details",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save changes",
+    "create": "Create prescription",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "form": {
+    "createTitle": "Create Prescription",
+    "editTitle": "Edit Prescription",
+    "subtitle": "Enter the prescribed medication and treatment instructions.",
+    "medicalRecord": "Medical record",
+    "medicalRecordHint": "Select one of your medical records.",
+    "selectRecord": "Select medical record",
+    "medicationName": "Medication name",
+    "dosage": "Dosage",
+    "frequency": "Frequency",
+    "durationDays": "Duration (days)",
+    "durationHint": "Optional, between 1 and 3650 days.",
+    "instructions": "Instructions"
+  },
+  "details": {
+    "title": "Prescription Details",
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "consultationDate": "Consultation date",
+    "diagnosis": "Diagnosis",
+    "createdAt": "Created at"
+  },
+  "delete": {
+    "title": "Delete Prescription",
+    "subtitle": "Are you sure you want to permanently delete the prescription for {{medication}} assigned to {{patient}}?"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "medication": "Medication name must contain between 2 and 200 characters.",
+    "duration": "Duration must be a whole number between 1 and 3650.",
+    "instructions": "Instructions cannot exceed 2000 characters."
+  },
+  "errors": {
+    "load": "Could not load prescriptions.",
+    "details": "Could not load prescription details.",
+    "save": "Could not save the prescription.",
+    "delete": "Could not delete the prescription.",
+    "records": "Could not load medical records."
+  }
+}
