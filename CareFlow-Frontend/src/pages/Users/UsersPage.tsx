@@ -201,16 +201,21 @@ const UsersPage = () => {
         />
       )}
 
-      <UserDetailsDialog
-        id={detailsId}
-        onClose={() => setDetailsId(null)}
-      />
+      {detailsId && (
+        <UserDetailsDialog
+          id={detailsId}
+          onClose={() => setDetailsId(null)}
+        />
+      )}
 
-      <UserEditDialog
-        user={editing}
-        onClose={() => setEditing(null)}
-        onSaved={() => setEditing(null)}
-      />
+      {editing && (
+        <UserEditDialog
+          key={editing.id}
+          user={editing}
+          onClose={() => setEditing(null)}
+          onSaved={() => setEditing(null)}
+        />
+      )}
 
       {changingRole && (
         <UserRoleDialog

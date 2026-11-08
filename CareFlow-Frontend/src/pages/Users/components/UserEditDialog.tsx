@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { AxiosError } from 'axios';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -24,7 +23,7 @@ import { useUpdateUser } from '../hooks/useUsers';
 import type { ManagedUser } from '../types/userTypes';
 
 interface UserEditDialogProps {
-  user: ManagedUser | null;
+  user: ManagedUser;
   onClose: () => void;
   onSaved: () => void;
 }
@@ -40,29 +39,24 @@ export const UserEditDialog = ({
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors },
   } = useForm<UserFormValues>({
     resolver: zodResolver(userSchema),
     defaultValues: {
-      firstName: '',
-      lastName: '',
-      email: '',
-    },
-  });
-
-  useEffect(() => {
-    if (!user) return;
-
-    reset({
       firstName: user.firstName,
       lastName: user.lastName,
       email: user.email,
-    });
-  }, [user, reset]);
+    },
+  });
+
+  const handleClose = () => {
+    if (mutation.isPending) return;
+
+    onClose();
+  };
 
   const onSubmit = async (values: UserFormValues) => {
-    if (!user) return;
+    if (mutation.isPending) return;
 
     try {
       await mutation.mutateAsync({
@@ -91,12 +85,16 @@ export const UserEditDialog = ({
 
   return (
     <Dialog
-      open={Boolean(user)}
-      onClose={mutation.isPending ? undefined : onClose}
+      open
+      onClose={handleClose}
       fullWidth
       maxWidth="sm"
       slotProps={{
-        paper: { sx: { borderRadius: 3 } },
+        paper: {
+          sx: {
+            borderRadius: 3,
+          },
+        },
       }}
     >
       <Stack
@@ -105,13 +103,27 @@ export const UserEditDialog = ({
         onSubmit={(event) => {
           void handleSubmit(onSubmit)(event);
         }}
-        sx={{ display: 'flex' }}
+        sx={{
+          display: 'flex',
+        }}
       >
-        <DialogTitle sx={{ px: 3, pt: 3, fontWeight: 750 }}>
+        <DialogTitle
+          sx={{
+            px: 3,
+            pt: 3,
+            pb: 1,
+            fontWeight: 750,
+          }}
+        >
           {t('edit.title')}
         </DialogTitle>
 
-        <DialogContent sx={{ px: 3 }}>
+        <DialogContent
+          sx={{
+            px: 3,
+            pt: 2,
+          }}
+        >
           <Typography
             sx={{
               fontSize: 13,
@@ -123,13 +135,26 @@ export const UserEditDialog = ({
           </Typography>
 
           {mutation.isError && (
-            <Alert severity="error" sx={{ mb: 2 }}>
+            <Alert
+              severity="error"
+              sx={{
+                mb: 2,
+              }}
+            >
               {errorMessage ?? t('errors.save')}
             </Alert>
           )}
 
-          <Stack sx={{ display: 'flex', gap: 2.5, pt: 0.5 }}>
+          <Stack
+            sx={{
+              display: 'flex',
+              gap: 2.5,
+              pt: 0.5,
+            }}
+          >
             <TextField
+              fullWidth
+              size="small"
               label={t('form.firstName')}
               {...register('firstName')}
               error={Boolean(errors.firstName)}
@@ -141,6 +166,8 @@ export const UserEditDialog = ({
             />
 
             <TextField
+              fullWidth
+              size="small"
               label={t('form.lastName')}
               {...register('lastName')}
               error={Boolean(errors.lastName)}
@@ -152,6 +179,8 @@ export const UserEditDialog = ({
             />
 
             <TextField
+              fullWidth
+              size="small"
               label={t('form.email')}
               {...register('email')}
               error={Boolean(errors.email)}
@@ -164,10 +193,19 @@ export const UserEditDialog = ({
           </Stack>
         </DialogContent>
 
-        <DialogActions sx={{ px: 3, pb: 3, gap: 1 }}>
+        <DialogActions
+          sx={{
+            px: 3,
+            pb: 3,
+            gap: 1,
+          }}
+        >
           <Button
-            onClick={onClose}
+            onClick={handleClose}
             disabled={mutation.isPending}
+            sx={{
+              color: 'text.secondary',
+            }}
           >
             {t('actions.cancel')}
           </Button>
@@ -178,7 +216,10 @@ export const UserEditDialog = ({
             disabled={mutation.isPending}
             startIcon={
               mutation.isPending ? (
-                <CircularProgress size={16} color="inherit" />
+                <CircularProgress
+                  size={16}
+                  color="inherit"
+                />
               ) : undefined
             }
           >
