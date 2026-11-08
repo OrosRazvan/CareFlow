@@ -1,0 +1,72 @@
+
+{
+  "title": "Rețete medicale",
+  "subtitle": "Gestionează medicamentele și rețetele asociate fișelor medicale ale pacienților.",
+  "toolbar": {
+    "search": "Caută medicament, pacient sau diagnostic"
+  },
+  "table": {
+    "medication": "Medicament",
+    "patient": "Pacient",
+    "doctor": "Medic",
+    "dosage": "Doză",
+    "duration": "Durată",
+    "createdAt": "Data creării",
+    "actions": "Acțiuni",
+    "empty": "Nu au fost găsite rețete medicale",
+    "notSpecified": "Nespecificat",
+    "days_one": "{{count}} zi",
+    "days_few": "{{count}} zile",
+    "days_other": "{{count}} de zile"
+  },
+  "actions": {
+    "add": "Rețetă nouă",
+    "refresh": "Reîmprospătează",
+    "view": "Vezi detalii",
+    "edit": "Editează",
+    "delete": "Șterge",
+    "save": "Salvează modificările",
+    "create": "Creează rețeta",
+    "cancel": "Renunță",
+    "close": "Închide"
+  },
+  "form": {
+    "createTitle": "Adaugă rețetă medicală",
+    "editTitle": "Editează rețeta medicală",
+    "subtitle": "Completează medicamentul prescris și instrucțiunile de tratament.",
+    "medicalRecord": "Fișă medicală",
+    "medicalRecordHint": "Selectează una dintre fișele tale medicale.",
+    "selectRecord": "Selectează fișa medicală",
+    "medicationName": "Numele medicamentului",
+    "dosage": "Doză",
+    "frequency": "Frecvență",
+    "durationDays": "Durată (zile)",
+    "durationHint": "Opțional, între 1 și 3650 de zile.",
+    "instructions": "Instrucțiuni"
+  },
+  "details": {
+    "title": "Detalii rețetă medicală",
+    "patient": "Pacient",
+    "doctor": "Medic",
+    "consultationDate": "Data consultației",
+    "diagnosis": "Diagnostic",
+    "createdAt": "Data creării"
+  },
+  "delete": {
+    "title": "Șterge rețeta medicală",
+    "subtitle": "Sigur dorești să ștergi definitiv rețeta pentru {{medication}}, asociată pacientului {{patient}}?"
+  },
+  "validation": {
+    "required": "Acest câmp este obligatoriu.",
+    "medication": "Numele medicamentului trebuie să conțină între 2 și 200 de caractere.",
+    "duration": "Durata trebuie să fie un număr întreg între 1 și 3650.",
+    "instructions": "Instrucțiunile nu pot depăși 2000 de caractere."
+  },
+  "errors": {
+    "load": "Rețetele medicale nu au putut fi încărcate.",
+    "details": "Detaliile rețetei nu au putut fi încărcate.",
+    "save": "Rețeta medicală nu a putut fi salvată.",
+    "delete": "Rețeta medicală nu a putut fi ștearsă.",
+    "records": "Fișele medicale nu au putut fi încărcate."
+  }
+}
