@@ -1,0 +1,78 @@
+{
+  "title": "Reports & Analytics",
+  "subtitle": "Explore clinic activity and patient statistics using database reports.",
+  "types": {
+    "doctorActivity": {
+      "title": "Doctor Activity",
+      "description": "Monthly appointments and medical records"
+    },
+    "patientPrescriptions": {
+      "title": "Patient Prescriptions",
+      "description": "Medication history for a patient"
+    },
+    "patientStatistics": {
+      "title": "Patient Statistics",
+      "description": "Patient age and appointment count"
+    },
+    "doctorStatistics": {
+      "title": "Doctor Statistics",
+      "description": "Total appointments for a doctor"
+    }
+  },
+  "filters": {
+    "doctor": "Doctor",
+    "patient": "Patient",
+    "selectDoctor": "Search and select a doctor",
+    "selectPatient": "Search and select a patient",
+    "year": "Report year"
+  },
+  "actions": {
+    "refresh": "Refresh report"
+  },
+  "messages": {
+    "selectDoctor": "Select a doctor to generate the report.",
+    "selectPatient": "Select a patient to generate the report."
+  },
+  "stats": {
+    "month": "Month",
+    "totalAppointments": "Total appointments",
+    "completedAppointments": "Completed",
+    "cancelledAppointments": "Cancelled",
+    "medicalRecords": "Medical records",
+    "patientAge": "Patient age",
+    "patientAgeDescription": "Age calculated by the database.",
+    "patientAppointments": "Patient appointments",
+    "patientAppointmentsDescription": "Total appointments for the selected patient.",
+    "doctorAppointments": "Doctor appointments",
+    "doctorAppointmentsDescription": "Total appointments for the selected doctor."
+  },
+  "charts": {
+    "monthlyActivity": "Monthly activity",
+    "monthlyActivityDescription": "Appointment activity for {{year}}.",
+    "monthlyBreakdown": "Monthly breakdown"
+  },
+  "prescriptions": {
+    "title": "Prescription History",
+    "count_one": "{{count}} prescription",
+    "count_other": "{{count}} prescriptions",
+    "medication": "Medication",
+    "dosage": "Dosage",
+    "frequency": "Frequency",
+    "duration": "Duration",
+    "doctor": "Doctor",
+    "consultationDate": "Consultation",
+    "instructions": "Instructions",
+    "empty": "No prescriptions found for this patient."
+  },
+  "common": {
+    "notSpecified": "Not specified",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
+  },
+  "errors": {
+    "doctorActivity": "Unable to load doctor activity. Check that you have access to the selected doctor.",
+    "patientPrescriptions": "Unable to load patient prescriptions.",
+    "patientStatistics": "Unable to load patient statistics. Check that you have access to the selected patient.",
+    "doctorStatistics": "Unable to load doctor statistics. Check that you have access to the selected doctor."
+  }
+}

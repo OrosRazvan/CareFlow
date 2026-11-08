@@ -7,6 +7,8 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
+import { MedicalServicesOutlined } from '@mui/icons-material';
+import { alpha, useTheme } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
 
 import { useAuth } from '../../hooks/useAuth';
@@ -24,6 +26,7 @@ import type { Doctor } from './types/doctorTypes';
 const DoctorsPage = () => {
   const { t } = useTranslation('doctors');
   const { user } = useAuth();
+  const theme = useTheme();
 
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -70,9 +73,7 @@ const DoctorsPage = () => {
     pageSize,
   });
 
-  const {
-    data: specializations = [],
-  } = useSpecializations();
+  const { data: specializations = [] } = useSpecializations();
 
   const openCreate = () => {
     setEditingDoctor(null);
@@ -87,27 +88,54 @@ const DoctorsPage = () => {
   return (
     <Box sx={{ width: '100%' }}>
       <Stack sx={{ gap: 3 }}>
-        <Box>
-          <Typography
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 2,
+            mb: 0.5,
+          }}
+        >
+          <Box
             sx={{
-              fontSize: { xs: 26, md: 32 },
-              fontWeight: 800,
-              letterSpacing: '-0.045em',
-              color: 'text.primary',
+              width: 52,
+              height: 52,
+              flexShrink: 0,
+              display: 'grid',
+              placeItems: 'center',
+              borderRadius: 3,
+              bgcolor: alpha(
+                theme.palette.primary.main,
+                0.1,
+              ),
+              color: 'primary.main',
             }}
           >
-            {t('title')}
-          </Typography>
+            <MedicalServicesOutlined sx={{ fontSize: 26 }} />
+          </Box>
 
-          <Typography
-            sx={{
-              mt: 0.75,
-              fontSize: 13.5,
-              color: 'text.secondary',
-            }}
-          >
-            {t('description')}
-          </Typography>
+          <Box sx={{ minWidth: 0 }}>
+            <Typography
+              sx={{
+                fontSize: { xs: 25, md: 30 },
+                fontWeight: 750,
+                letterSpacing: '-0.04em',
+                color: 'text.primary',
+              }}
+            >
+              {t('title')}
+            </Typography>
+
+            <Typography
+              sx={{
+                mt: 0.5,
+                fontSize: 13,
+                color: 'text.secondary',
+              }}
+            >
+              {t('description')}
+            </Typography>
+          </Box>
         </Box>
 
         <DoctorsToolbar

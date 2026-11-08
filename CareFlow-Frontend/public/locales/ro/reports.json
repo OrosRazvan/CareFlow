@@ -1,0 +1,80 @@
+{
+  "title": "Rapoarte și statistici",
+  "subtitle": "Analizează activitatea clinicii și statisticile pacienților folosind rapoartele din baza de date.",
+  "types": {
+    "doctorActivity": {
+      "title": "Activitatea medicului",
+      "description": "Programări și fișe medicale lunare"
+    },
+    "patientPrescriptions": {
+      "title": "Rețetele pacientului",
+      "description": "Istoricul medicamentelor prescrise"
+    },
+    "patientStatistics": {
+      "title": "Statistici pacient",
+      "description": "Vârsta și numărul programărilor"
+    },
+    "doctorStatistics": {
+      "title": "Statistici medic",
+      "description": "Numărul total de programări"
+    }
+  },
+  "filters": {
+    "doctor": "Medic",
+    "patient": "Pacient",
+    "selectDoctor": "Caută și selectează un medic",
+    "selectPatient": "Caută și selectează un pacient",
+    "year": "Anul raportului"
+  },
+  "actions": {
+    "refresh": "Actualizează raportul"
+  },
+  "messages": {
+    "selectDoctor": "Selectează un medic pentru a genera raportul.",
+    "selectPatient": "Selectează un pacient pentru a genera raportul."
+  },
+  "stats": {
+    "month": "Lună",
+    "totalAppointments": "Total programări",
+    "completedAppointments": "Finalizate",
+    "cancelledAppointments": "Anulate",
+    "medicalRecords": "Fișe medicale",
+    "patientAge": "Vârsta pacientului",
+    "patientAgeDescription": "Vârsta calculată de baza de date.",
+    "patientAppointments": "Programările pacientului",
+    "patientAppointmentsDescription": "Numărul total de programări ale pacientului selectat.",
+    "doctorAppointments": "Programările medicului",
+    "doctorAppointmentsDescription": "Numărul total de programări ale medicului selectat."
+  },
+  "charts": {
+    "monthlyActivity": "Activitate lunară",
+    "monthlyActivityDescription": "Activitatea programărilor pentru anul {{year}}.",
+    "monthlyBreakdown": "Statistici lunare detaliate"
+  },
+  "prescriptions": {
+    "title": "Istoric rețete medicale",
+    "count_one": "{{count}} rețetă",
+    "count_few": "{{count}} rețete",
+    "count_other": "{{count}} de rețete",
+    "medication": "Medicament",
+    "dosage": "Doză",
+    "frequency": "Frecvență",
+    "duration": "Durată",
+    "doctor": "Medic",
+    "consultationDate": "Consultație",
+    "instructions": "Instrucțiuni",
+    "empty": "Nu există rețete pentru pacientul selectat."
+  },
+  "common": {
+    "notSpecified": "Nespecificat",
+    "days_one": "{{count}} zi",
+    "days_few": "{{count}} zile",
+    "days_other": "{{count}} de zile"
+  },
+  "errors": {
+    "doctorActivity": "Raportul de activitate nu a putut fi încărcat. Verifică dacă ai acces la medicul selectat.",
+    "patientPrescriptions": "Rețetele pacientului nu au putut fi încărcate.",
+    "patientStatistics": "Statisticile pacientului nu au putut fi încărcate. Verifică dacă ai acces la pacientul selectat.",
+    "doctorStatistics": "Statisticile medicului nu au putut fi încărcate. Verifică dacă ai acces la medicul selectat."
+  }
+}

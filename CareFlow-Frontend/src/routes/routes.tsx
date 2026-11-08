@@ -16,6 +16,7 @@ import { usersRoutes } from '../pages/Users/usersRoutes';
 import { appointmentsRoutes } from '../pages/Appointments/appointmentsRoutes';
 import { medicalRecordsRoutes } from '../pages/MedicalRecords/medicalRecordsRoutes';
 import { prescriptionsRoutes } from '../pages/Prescriptions/prescriptionsRoutes';
+import { reportsRoutes } from '../pages/Reports/reportsRoutes';
 
 export const router = createBrowserRouter([
   ...loginRoutes,
@@ -37,6 +38,7 @@ export const router = createBrowserRouter([
       ...appointmentsRoutes,
       ...medicalRecordsRoutes,
       ...prescriptionsRoutes,
+      ...reportsRoutes,
     ],
   },
 ] satisfies RouteObject[]);
