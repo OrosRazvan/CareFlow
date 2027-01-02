@@ -50,7 +50,8 @@ export interface PatientPayload {
 }
 
 export const patientGenders = [
-  { value: 0, label: 'male' },
-  { value: 1, label: 'female' },
-  { value: 2, label: 'other' },
+  { value: 1, label: 'male' },
+  { value: 2, label: 'female' },
+  { value: 3, label: 'other' },
+  { value: 4, label: 'notSpecified' },
 ] as const;

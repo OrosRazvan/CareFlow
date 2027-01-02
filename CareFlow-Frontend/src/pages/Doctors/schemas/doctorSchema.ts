@@ -6,7 +6,7 @@ const optionalText = (maxLength: number) =>
 
 export const doctorSchema = z.object({
   userId: z.string(),
-  specializationId: z.string().uuid(),
+  specializationId: z.guid(),
   firstName: z.string().trim().min(2).max(100),
   lastName: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(255),
