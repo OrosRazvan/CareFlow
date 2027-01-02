@@ -3,8 +3,8 @@ import { z } from 'zod';
 
 export const appointmentSchema = z
   .object({
-    patientId: z.uuid(),
-    doctorId: z.uuid(),
+    patientId: z.guid(),
+    doctorId: z.guid(),
     startTime: z.string().min(1),
     endTime: z.string().min(1),
     reason: z.string().trim().min(3).max(500),
