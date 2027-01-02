@@ -20,6 +20,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using MySqlConnector;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -53,8 +54,14 @@ var connectionString = builder.Configuration
 
 builder.Services.AddDbContext<CareFlowDbContext>(options =>
 {
+    // MySQL DATETIME values are stored in UTC but don't carry a time zone.
+    var mysql = new MySqlConnectionStringBuilder(connectionString)
+    {
+        DateTimeKind = MySqlDateTimeKind.Utc
+    };
+
     options.UseMySql(
-        connectionString,
+        mysql.ConnectionString,
         new MySqlServerVersion(new Version(9, 7, 4))
     );
 });
