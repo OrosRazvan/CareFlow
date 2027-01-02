@@ -27,10 +27,8 @@ export const getRegisterSchema = () =>
           1,
           i18n.t('validation.emailRequired', { ns: 'auth' }),
         )
-        .pipe(
-          z.email(
-            i18n.t('validation.emailInvalid', { ns: 'auth' }),
-          ),
+        .email(
+          i18n.t('validation.emailInvalid', { ns: 'auth' }),
         ),
 
       password: z
