@@ -43,6 +43,7 @@ public class UserService : IUserService
         if (request.Role.HasValue)
         {
             var role = (UserRole)request.Role.Value;
+
             query = query.Where(x => x.Role == role);
         }
 
@@ -52,7 +53,8 @@ public class UserService : IUserService
                 x => x.IsActive == request.IsActive.Value);
         }
 
-        var totalCount = await query.CountAsync(cancellationToken);
+        var totalCount = await query.CountAsync(
+            cancellationToken);
 
         var pageIndex = (long)request.Page - 1;
         var skip = pageIndex * request.PageSize;
@@ -186,9 +188,10 @@ public class UserService : IUserService
 
         var email = request.Email.Trim().ToLowerInvariant();
 
-        var emailExists = await _context.Users.AnyAsync(
-            x => x.Email == email && x.Id != id,
-            cancellationToken);
+        var emailExists = await _context.Users
+            .AnyAsync(
+                x => x.Email == email && x.Id != id,
+                cancellationToken);
 
         if (emailExists)
         {
@@ -279,7 +282,8 @@ public class UserService : IUserService
 
         if (!Enum.IsDefined(typeof(UserRole), newRole))
         {
-            throw new ArgumentException("Invalid user role.");
+            throw new ArgumentException(
+                "Invalid user role.");
         }
 
         if (id == currentUserId &&
@@ -303,6 +307,17 @@ public class UserService : IUserService
             return MapUser(user);
         }
 
+        var hasDoctorProfile = await _context.Doctors
+            .AnyAsync(
+                x => x.UserId == id,
+                cancellationToken);
+
+        if (hasDoctorProfile && newRole != UserRole.Doctor)
+        {
+            throw new InvalidOperationException(
+                "Cannot change the role of an account linked to a doctor profile. Unlink the doctor profile first.");
+        }
+
         user.Role = newRole;
         user.UpdatedAt = DateTime.UtcNow;
 
@@ -313,6 +328,57 @@ public class UserService : IUserService
         await _context.SaveChangesAsync(cancellationToken);
 
         return MapUser(user);
+    }
+
+    public async Task<bool> DeleteAsync(
+        Guid id,
+        Guid currentUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var user = await _context.Users
+            .FirstOrDefaultAsync(
+                x => x.Id == id,
+                cancellationToken);
+
+        if (user is null)
+        {
+            return false;
+        }
+
+        if (id == currentUserId)
+        {
+            throw new ArgumentException(
+                "You cannot delete your own account.");
+        }
+
+        if (user.Role == UserRole.Admin && user.IsActive)
+        {
+            await EnsureAnotherActiveAdminAsync(
+                user.Id,
+                cancellationToken);
+        }
+
+        var hasDoctorProfile = await _context.Doctors
+            .AnyAsync(
+                x => x.UserId == id,
+                cancellationToken);
+
+        if (hasDoctorProfile)
+        {
+            throw new InvalidOperationException(
+                "Cannot delete an account linked to a doctor profile. Deactivate it instead.");
+        }
+
+        var tokens = await _context.UserTokens
+            .Where(x => x.UserId == id)
+            .ToListAsync(cancellationToken);
+
+        _context.UserTokens.RemoveRange(tokens);
+        _context.Users.Remove(user);
+
+        await _context.SaveChangesAsync(cancellationToken);
+
+        return true;
     }
 
     private async Task EnsureAnotherActiveAdminAsync(

@@ -1,5 +1,4 @@
-﻿
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using CareFlow.Contracts.Requests.Users;
 using CareFlow.Services.Users;
 using Microsoft.AspNetCore.Authorization;
@@ -215,6 +214,50 @@ public class UsersController : ControllerBase
             }
 
             return Ok(user);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new
+            {
+                message = ex.Message
+            });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Conflict(new
+            {
+                message = ex.Message
+            });
+        }
+    }
+
+    [HttpDelete("{id:guid}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Delete(
+        Guid id,
+        CancellationToken cancellationToken)
+    {
+        if (!TryGetUserId(out var currentUserId))
+        {
+            return Unauthorized();
+        }
+
+        try
+        {
+            var deleted = await _userService.DeleteAsync(
+                id,
+                currentUserId,
+                cancellationToken);
+
+            if (!deleted)
+            {
+                return NotFound(new
+                {
+                    message = "User not found."
+                });
+            }
+
+            return NoContent();
         }
         catch (ArgumentException ex)
         {

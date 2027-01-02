@@ -134,12 +134,19 @@ builder.Services.AddScoped<IPasswordService, PasswordService>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
+
 builder.Services.AddScoped<
     ISpecializationService,
     SpecializationService>();
 
-builder.Services.AddScoped<IDoctorService, DoctorService>();
-builder.Services.AddScoped<IPatientService, PatientService>();
+builder.Services.AddScoped<
+    IDoctorService,
+    DoctorService>();
+
+builder.Services.AddScoped<
+    IPatientService,
+    PatientService>();
+
 builder.Services.AddScoped<
     IAppointmentService,
     AppointmentService>();
@@ -152,7 +159,9 @@ builder.Services.AddScoped<
     IPrescriptionService,
     PrescriptionService>();
 
-builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<
+    IDashboardService,
+    DashboardService>();
 
 builder.Services.AddScoped<
     IDatabaseReportsService,
@@ -165,9 +174,13 @@ builder.Services.AddCors(options =>
     options.AddPolicy("CareFlowFrontend", policy =>
     {
         policy
-            .WithOrigins("http://localhost:5173")
+            .WithOrigins(
+                "http://localhost:5173",
+                "http://localhost:5174"
+            )
             .AllowAnyHeader()
-            .AllowAnyMethod();
+            .AllowAnyMethod()
+            .AllowCredentials();
     });
 });
 
@@ -176,6 +189,11 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     await AdminSeeder.SeedAdminAsync(
+        app.Services,
+        app.Configuration
+    );
+
+    await DemoDataSeeder.SeedAsync(
         app.Services,
         app.Configuration
     );

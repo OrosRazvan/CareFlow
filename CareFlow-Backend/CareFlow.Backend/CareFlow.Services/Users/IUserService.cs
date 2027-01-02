@@ -1,5 +1,4 @@
-﻿
-using CareFlow.Contracts.Requests.Users;
+﻿using CareFlow.Contracts.Requests.Users;
 using CareFlow.Contracts.Responses.Users;
 
 namespace CareFlow.Services.Users;
@@ -33,5 +32,10 @@ public interface IUserService
         Guid id,
         Guid currentUserId,
         UpdateUserRoleRequest request,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> DeleteAsync(
+        Guid id,
+        Guid currentUserId,
         CancellationToken cancellationToken = default);
 }
