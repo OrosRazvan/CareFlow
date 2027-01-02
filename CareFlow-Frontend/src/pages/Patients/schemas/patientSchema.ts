@@ -1,5 +1,6 @@
 
 import { z } from 'zod';
+import { patientGenders } from '../types/patientTypes';
 import type { PatientPayload } from '../types/patientTypes';
 
 const optionalText = (max: number) =>
@@ -46,7 +47,9 @@ export const patientSchema = z.object({
       (value) => value <= new Date().toISOString().slice(0, 10),
       'futureDate',
     ),
-  gender: z.number().int().nonnegative(),
+  gender: z.number().refine((value) =>
+    patientGenders.some((gender) => gender.value === value),
+  ),
   phoneNumber: optionalPhone,
   email: optionalEmail,
   address: optionalText(500),
@@ -63,7 +66,7 @@ export const defaultPatientValues: PatientFormValues = {
   firstName: '',
   lastName: '',
   dateOfBirth: '',
-  gender: 0,
+  gender: patientGenders[0].value,
   phoneNumber: '',
   email: '',
   address: '',

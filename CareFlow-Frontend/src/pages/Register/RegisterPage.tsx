@@ -1,6 +1,7 @@
+import { Button } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { CareFlowAuthLayout } from '../../components/CareFlowAuthLayout/CareFlowAuthLayout';
-import { RegisterForm } from './components/RegisterForm';
 
 const RegisterPage = () => {
   const { t } = useTranslation('auth');
@@ -10,7 +11,9 @@ const RegisterPage = () => {
       title={t('register.title')}
       subtitle={t('register.subtitle')}
     >
-      <RegisterForm />
+      <Button component={Link} to="/login" variant="contained" fullWidth>
+        {t('register.signIn')}
+      </Button>
     </CareFlowAuthLayout>
   );
 };

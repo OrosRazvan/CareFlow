@@ -20,6 +20,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using MySqlConnector;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -53,8 +54,14 @@ var connectionString = builder.Configuration
 
 builder.Services.AddDbContext<CareFlowDbContext>(options =>
 {
+    // MySQL DATETIME values are stored in UTC but don't carry a time zone.
+    var mysql = new MySqlConnectionStringBuilder(connectionString)
+    {
+        DateTimeKind = MySqlDateTimeKind.Utc
+    };
+
     options.UseMySql(
-        connectionString,
+        mysql.ConnectionString,
         new MySqlServerVersion(new Version(9, 7, 4))
     );
 });
@@ -127,12 +134,19 @@ builder.Services.AddScoped<IPasswordService, PasswordService>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
+
 builder.Services.AddScoped<
     ISpecializationService,
     SpecializationService>();
 
-builder.Services.AddScoped<IDoctorService, DoctorService>();
-builder.Services.AddScoped<IPatientService, PatientService>();
+builder.Services.AddScoped<
+    IDoctorService,
+    DoctorService>();
+
+builder.Services.AddScoped<
+    IPatientService,
+    PatientService>();
+
 builder.Services.AddScoped<
     IAppointmentService,
     AppointmentService>();
@@ -145,7 +159,9 @@ builder.Services.AddScoped<
     IPrescriptionService,
     PrescriptionService>();
 
-builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<
+    IDashboardService,
+    DashboardService>();
 
 builder.Services.AddScoped<
     IDatabaseReportsService,
@@ -153,11 +169,31 @@ builder.Services.AddScoped<
 
 builder.Services.AddScoped<StoredProcedureExecutor>();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CareFlowFrontend", policy =>
+    {
+        policy
+            .WithOrigins(
+                "http://localhost:5173",
+                "http://localhost:5174"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+    });
+});
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
     await AdminSeeder.SeedAdminAsync(
+        app.Services,
+        app.Configuration
+    );
+
+    await DemoDataSeeder.SeedAsync(
         app.Services,
         app.Configuration
     );
@@ -175,7 +211,9 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-// app.UseHttpsRedirection();
+app.UseRouting();
+
+app.UseCors("CareFlowFrontend");
 
 app.UseAuthentication();
 app.UseAuthorization();
