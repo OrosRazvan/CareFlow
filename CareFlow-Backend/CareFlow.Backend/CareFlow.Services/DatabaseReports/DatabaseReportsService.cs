@@ -35,13 +35,11 @@ public class DatabaseReportsService : IDatabaseReportsService
                 {
                     result.Add(new PatientPrescriptionReportResponse
                     {
-                        PrescriptionId = Guid.Parse(
-                            reader.GetString(
-                                reader.GetOrdinal("PrescriptionId"))),
+                        PrescriptionId = reader.GetGuid(
+                            reader.GetOrdinal("PrescriptionId")),
 
-                        MedicalRecordId = Guid.Parse(
-                            reader.GetString(
-                                reader.GetOrdinal("MedicalRecordId"))),
+                        MedicalRecordId = reader.GetGuid(
+                            reader.GetOrdinal("MedicalRecordId")),
 
                         MedicationName = reader.GetString(
                             reader.GetOrdinal("MedicationName")),
@@ -98,9 +96,8 @@ public class DatabaseReportsService : IDatabaseReportsService
                 {
                     result.Add(new DoctorActivityReportResponse
                     {
-                        DoctorId = Guid.Parse(
-                            reader.GetString(
-                                reader.GetOrdinal("DoctorId"))),
+                        DoctorId = reader.GetGuid(
+                            reader.GetOrdinal("DoctorId")),
 
                         ReportYear = reader.GetInt32(
                             reader.GetOrdinal("ReportYear")),
