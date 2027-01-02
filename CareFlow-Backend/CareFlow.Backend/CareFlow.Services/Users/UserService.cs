@@ -4,6 +4,7 @@ using CareFlow.Contracts.Responses.Users;
 using CareFlow.Data.Database;
 using CareFlow.Data.Database.Entities;
 using CareFlow.Data.Database.Enums;
+using CareFlow.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 
 namespace CareFlow.Services.Users;
@@ -11,17 +12,23 @@ namespace CareFlow.Services.Users;
 public class UserService : IUserService
 {
     private readonly CareFlowDbContext _context;
+    private readonly IPasswordService _passwordService;
 
-    public UserService(CareFlowDbContext context)
+    public UserService(
+        CareFlowDbContext context,
+        IPasswordService passwordService)
     {
         _context = context;
+        _passwordService = passwordService;
     }
 
     public async Task<PagedUsersResponse> GetUsersAsync(
         GetUsersRequest request,
         CancellationToken cancellationToken = default)
     {
-        var query = _context.Users.AsNoTracking().AsQueryable();
+        var query = _context.Users
+            .AsNoTracking()
+            .AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(request.Search))
         {
@@ -92,6 +99,74 @@ public class UserService : IUserService
                 cancellationToken);
 
         return user is null ? null : MapUser(user);
+    }
+
+    public async Task<UserDetailsResponse> CreateAsync(
+        CreateUserRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        var firstName = request.FirstName.Trim();
+        var lastName = request.LastName.Trim();
+        var email = request.Email.Trim().ToLowerInvariant();
+
+        if (firstName.Length < 2 || firstName.Length > 100)
+        {
+            throw new ArgumentException(
+                "First name must contain between 2 and 100 characters.");
+        }
+
+        if (lastName.Length < 2 || lastName.Length > 100)
+        {
+            throw new ArgumentException(
+                "Last name must contain between 2 and 100 characters.");
+        }
+
+        if (string.IsNullOrWhiteSpace(request.Password) ||
+            request.Password.Length < 8 ||
+            request.Password.Length > 128)
+        {
+            throw new ArgumentException(
+                "Password must contain between 8 and 128 characters.");
+        }
+
+        if (!request.Role.HasValue ||
+            !Enum.IsDefined(
+                typeof(UserRole),
+                request.Role.Value))
+        {
+            throw new ArgumentException(
+                "Invalid user role.");
+        }
+
+        var emailExists = await _context.Users
+            .AnyAsync(
+                x => x.Email == email,
+                cancellationToken);
+
+        if (emailExists)
+        {
+            throw new InvalidOperationException(
+                "An account with this email already exists.");
+        }
+
+        var user = new User
+        {
+            Id = Guid.NewGuid(),
+            FirstName = firstName,
+            LastName = lastName,
+            Email = email,
+            PasswordHash = _passwordService.HashPassword(
+                request.Password),
+            Role = (UserRole)request.Role.Value,
+            IsActive = request.IsActive,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        _context.Users.Add(user);
+
+        await _context.SaveChangesAsync(cancellationToken);
+
+        return MapUser(user);
     }
 
     public async Task<UserDetailsResponse?> UpdateAsync(

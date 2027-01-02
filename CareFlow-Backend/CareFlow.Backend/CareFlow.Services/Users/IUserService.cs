@@ -14,6 +14,10 @@ public interface IUserService
         Guid id,
         CancellationToken cancellationToken = default);
 
+    Task<UserDetailsResponse> CreateAsync(
+        CreateUserRequest request,
+        CancellationToken cancellationToken = default);
+
     Task<UserDetailsResponse?> UpdateAsync(
         Guid id,
         UpdateUserRequest request,

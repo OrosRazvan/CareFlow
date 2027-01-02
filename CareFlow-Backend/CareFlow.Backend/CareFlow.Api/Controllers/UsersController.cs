@@ -74,6 +74,39 @@ public class UsersController : ControllerBase
         return Ok(user);
     }
 
+    [HttpPost]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Create(
+        CreateUserRequest request,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var user = await _userService.CreateAsync(
+                request,
+                cancellationToken);
+
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = user.Id },
+                user);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new
+            {
+                message = ex.Message
+            });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Conflict(new
+            {
+                message = ex.Message
+            });
+        }
+    }
+
     [HttpPut("{id:guid}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Update(
