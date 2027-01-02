@@ -35,6 +35,7 @@
     "male": "Masculin",
     "female": "Feminin",
     "other": "Altul",
+    "notSpecified": "Nespecificat",
     "unknown": "Necunoscut"
   },
   "status": {
